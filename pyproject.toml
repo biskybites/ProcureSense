@@ -6,7 +6,15 @@ build-backend = "setuptools.build_meta"
 name = "procurestack"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2"]
+dependencies = [
+  "pydantic>=2",
+  "python-dotenv",
+  "openai",
+  "anthropic",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
