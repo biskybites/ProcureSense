@@ -11,10 +11,13 @@ dependencies = [
   "python-dotenv",
   "openai",
   "anthropic",
+  "pdfplumber",
+  "rapidfuzz",
+  "openpyxl",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "reportlab"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
