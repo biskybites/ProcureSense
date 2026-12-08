@@ -52,5 +52,5 @@ def render_batch(items: list[tuple], exceptions: list[Cand]) -> str:
 
 
 def match_batch(ctx, items, exceptions, purpose) -> MatchResult:
-    return ctx.llm.complete_json(max_tokens=8000, system=prompts.SYSTEM, user=prompts.MATCH_TASK.format(body=render_batch(items, exceptions)),
+    return ctx.llm.complete_json(max_tokens=3000, system=prompts.SYSTEM, user=prompts.MATCH_TASK.format(body=render_batch(items, exceptions)),
                                  schema=MatchResult, tool="compliance", purpose=purpose)

@@ -18,8 +18,25 @@ from .schema import Request, Options
 
 __all__ = ["Request", "run"]
 BATCH = 6
-
-
+def _cid(x):
+    """Pull a candidate id like A8 or B4 out of whatever the model wrote (bare id, '[A8]', or the whole line with the id inside)."""
+    import re as _re
+    s = str(x)
+    m = _re.search(r"\[([AB]\d+)\]", s) or _re.fullmatch(r"\s*([AB]\d+)\s*", s, _re.I)
+    return m.group(1).upper() if m else None
+def _resolve(x, shown_ids, cmap):
+    """Id from the model's answer; if it wrote only the candidate text, match it to an offered candidate."""
+    c = _cid(x)
+    if c:
+        return c
+    s = " ".join(str(x).lower().split())
+    if len(s) < 12:
+        return None
+    for i in sorted(shown_ids):
+        t = " ".join(cmap[i].text.lower().split())
+        if t and (t in s or s in t):
+            return i
+    return None
 def run(req: Request, ctx: RunContext) -> Envelope:
     try:
         return _run(req, ctx)
@@ -79,8 +96,14 @@ def _run(req: Request, ctx: RunContext) -> Envelope:
             res = match_batch(ctx, items, excs, purpose)
             for it in res.items:
                 if it.req_id in shown:
-                    ev = [c for c in it.evidence if c in shown[it.req_id] and cmap[c].kind != "exception"]
-                    if len(ev) < len(it.evidence):
+                    norm = [_resolve(c, shown[it.req_id], cmap) for c in it.evidence]
+                    exc_ids = [c for c in norm if c and c in cmap and cmap[c].kind == "exception"]
+                    if exc_ids and not it.exception_cid:
+                        it.exception_cid = exc_ids[0]
+                    elif it.exception_cid:
+                        it.exception_cid = _cid(it.exception_cid)
+                    ev = list(dict.fromkeys(c for c in norm if c and c in shown[it.req_id] and cmap[c].kind != "exception"))
+                    if len(ev) < len([c for c in norm if c not in exc_ids]):
                         warnings.append(f"{it.req_id}: model cited candidate ids that were not offered; ignored")
                     it.evidence = ev
                     if ev or it.req_id not in results:
