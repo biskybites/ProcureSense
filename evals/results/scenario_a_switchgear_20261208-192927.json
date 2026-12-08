@@ -1,0 +1,158 @@
+{
+ "bid_leveling": {
+  "metrics": {
+   "exclusion_recall": 1.0,
+   "exclusion_precision": 1.0,
+   "price_error_pct": {
+    "V-APEX": 0.0,
+    "V-BRIGHTLINE": 0.0,
+    "V-COBALT": 0.0
+   },
+   "max_price_error_pct": 0.0,
+   "recommended_ok": true,
+   "verified_quote_share": 1.0
+  },
+  "status": "ok",
+  "meta": {
+   "model": "openai/gpt-oss-120b",
+   "llm_calls": 4,
+   "input_tokens": 8734,
+   "output_tokens": 12379,
+   "latency_s": 0.0,
+   "cost_usd_est": 0.0,
+   "schema_version": "1.0"
+  }
+ },
+ "compliance": {
+  "metrics": {
+   "status_accuracy": 0.962,
+   "deviation_recall": 1.0,
+   "false_compliance_rate": 0.0,
+   "false_compliance_ids": [],
+   "citation_validity": 1.0,
+   "n_requirements": 26,
+   "n_ground_truth": 26
+  },
+  "status": "needs_human_review",
+  "meta": {
+   "model": "openai/gpt-oss-120b",
+   "llm_calls": 8,
+   "input_tokens": 8855,
+   "output_tokens": 16255,
+   "latency_s": 0.0,
+   "cost_usd_est": 0.0,
+   "schema_version": "1.0"
+  }
+ },
+ "lead_time": {
+  "metrics": {
+   "rows": 13,
+   "types": 6,
+   "tested": 11,
+   "interval_overlap_rate": 0.727,
+   "mean_interval_width_weeks": 26.7,
+   "detail": [
+    {
+     "hidden": "ref-001",
+     "covered": false,
+     "p10": 52.0,
+     "p90": 84.0,
+     "strength": "weak"
+    },
+    {
+     "hidden": "ref-002",
+     "covered": true,
+     "p10": 20.0,
+     "p90": 84.0,
+     "strength": "weak"
+    },
+    {
+     "hidden": "ref-003",
+     "covered": false,
+     "p10": 20.0,
+     "p90": 52.0,
+     "strength": "weak"
+    },
+    {
+     "hidden": "ref-004",
+     "covered": true,
+     "p10": 78.0,
+     "p90": 104.0,
+     "strength": "weak"
+    },
+    {
+     "hidden": "ref-005",
+     "covered": true,
+     "p10": 52.0,
+     "p90": 80.0,
+     "strength": "weak"
+    },
+    {
+     "hidden": "ref-006",
+     "covered": true,
+     "p10": 20.0,
+     "p90": 50.0,
+     "strength": "weak"
+    },
+    {
+     "hidden": "ref-007",
+     "covered": false,
+     "p10": 20.0,
+     "p90": 28.2,
+     "strength": "moderate"
+    },
+    {
+     "hidden": "ref-008",
+     "covered": true,
+     "p10": 20.0,
+     "p90": 50.0,
+     "strength": "weak"
+    },
+    {
+     "hidden": "ref-011",
+     "covered": true,
+     "p10": 53.0,
+     "p90": 70.5,
+     "strength": "moderate"
+    },
+    {
+     "hidden": "ref-012",
+     "covered": true,
+     "p10": 53.1,
+     "p90": 64.3,
+     "strength": "moderate"
+    },
+    {
+     "hidden": "ref-013",
+     "covered": true,
+     "p10": 56.3,
+     "p90": 70.7,
+     "strength": "moderate"
+    }
+   ],
+   "abstains_on_unknown_type": true
+  }
+ },
+ "delivery_risk": {
+  "metrics": {
+   "top3_recall": 1.0,
+   "decoys_in_top5": [],
+   "false_alarm_rate": 0.0,
+   "level_accuracy": 1.0,
+   "spearman_vs_expected": 1.0,
+   "unlinked_ok": true,
+   "inferred_ok": true,
+   "citation_validity": 1.0
+  },
+  "status": "needs_human_review",
+  "meta": {
+   "model": "openai/gpt-oss-120b",
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_s": 0.0,
+   "cost_usd_est": 0.0,
+   "schema_version": "1.0"
+  }
+ }
+}

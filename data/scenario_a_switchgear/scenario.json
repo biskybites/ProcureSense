@@ -1,0 +1,16 @@
+{"scenario_id": "scenario_a_switchgear",
+ "package_id": "PKG-SWGR-001",
+ "as_of_date": "2027-03-15",
+ "rfq_doc": "scenario_a_switchgear/rfq_scope.md",
+ "spec_doc": "scenario_a_switchgear/spec_section.md",
+ "bids": [
+  {"vendor_id": "V-APEX", "doc_ids": ["scenario_a_switchgear/bids/bid_apex.md"]},
+  {"vendor_id": "V-BRIGHTLINE", "doc_ids": ["scenario_a_switchgear/bids/bid_brightline.md"]},
+  {"vendor_id": "V-COBALT", "doc_ids": ["scenario_a_switchgear/bids/bid_cobalt.md"]}],
+ "submittals": {"V-BRIGHTLINE": "scenario_a_switchgear/submittals/submittal_brightline.md"},
+ "equipment_profile": "scenario_a_switchgear/equipment_profile.json",
+ "schedule_doc": "scenario_a_switchgear/schedule.csv",
+ "po_doc": "scenario_a_switchgear/purchase_orders.csv",
+ "notes_doc": "scenario_a_switchgear/vendor_notes.md",
+ "need_on_site_date": "2027-08-02",
+ "order_date": "2027-01-25"}

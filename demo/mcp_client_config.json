@@ -1,0 +1,2 @@
+{"mcpServers": {"procuresense": {"command": "python", "args": ["-m", "procuresense.mcp_server"],
+  "cwd": "/ABSOLUTE/PATH/TO/procuresense", "env": {"PYTHONPATH": "src"}}}}

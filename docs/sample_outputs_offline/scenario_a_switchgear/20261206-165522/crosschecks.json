@@ -1,0 +1,44 @@
+[
+ {
+  "rule": "X1",
+  "severity": "high",
+  "needs_review": true,
+  "message": "The recommended vendor V-BRIGHTLINE does not comply: blocking deviations R-003, R-006, R-009, R-018; missing mandatory items R-023, R-024. The next-ranked vendor in the leveling is V-COBALT; its submittal has not been checked."
+ },
+ {
+  "rule": "X3",
+  "severity": "medium",
+  "needs_review": false,
+  "message": "A resubmittal is likely, which adds time before manufacture can be released. The added time is not quantified here because no sourced figure exists; ask the vendor for its resubmittal turnaround."
+ },
+ {
+  "rule": "X4",
+  "severity": "high",
+  "needs_review": false,
+  "message": "PO-1001 (LV switchgear lineup 1 (4000 A)): the lead-time P90 date 2028-09-04 is later than the need-on-site date 2027-08-02; delivery-risk rated it critical (score 88.0). Lead-time evidence is weak."
+ },
+ {
+  "rule": "X4",
+  "severity": "high",
+  "needs_review": false,
+  "message": "PO-1002 (LV switchgear lineup 2 (4000 A)): the lead-time P90 date 2028-09-04 is later than the need-on-site date 2027-08-16; delivery-risk rated it high (score 70.0). Lead-time evidence is weak."
+ },
+ {
+  "rule": "X5",
+  "severity": "medium",
+  "needs_review": true,
+  "message": "compliance returned needs_human_review."
+ },
+ {
+  "rule": "X5",
+  "severity": "medium",
+  "needs_review": true,
+  "message": "lead_time returned needs_human_review."
+ },
+ {
+  "rule": "X5",
+  "severity": "medium",
+  "needs_review": true,
+  "message": "delivery_risk returned needs_human_review."
+ }
+]

@@ -1,0 +1,63 @@
+{
+ "scenario_id": "scenario_a_switchgear",
+ "bid_leveling": {
+  "hidden_exclusions": [
+   {
+    "vendor_id": "V-APEX",
+    "scope_item_id": "S-FREIGHT"
+   },
+   {
+    "vendor_id": "V-APEX",
+    "scope_item_id": "S-COMMISSIONING"
+   },
+   {
+    "vendor_id": "V-BRIGHTLINE",
+    "scope_item_id": "S-SPARES"
+   },
+   {
+    "vendor_id": "V-COBALT",
+    "scope_item_id": "S-TRAINING"
+   }
+  ],
+  "non_conforming": [
+   {
+    "vendor_id": "V-COBALT",
+    "item": "main bus rating, lineup 2"
+   }
+  ],
+  "leveled_prices": {
+   "V-APEX": 1344000,
+   "V-BRIGHTLINE": 1292000,
+   "V-COBALT": 1533000
+  },
+  "recommended_vendor_id": "V-BRIGHTLINE"
+ },
+ "compliance": {
+  "R-001": "complies",
+  "R-002": "complies",
+  "R-003": "deviates",
+  "R-004": "complies",
+  "R-005": "complies",
+  "R-006": "deviates",
+  "R-007": "complies",
+  "R-008": "complies",
+  "R-009": "deviates",
+  "R-010": "complies",
+  "R-011": "complies",
+  "R-012": "complies",
+  "R-013": "complies",
+  "R-014": "complies",
+  "R-015": "complies",
+  "R-016": "complies",
+  "R-017": "unclear",
+  "R-018": "deviates",
+  "R-019": "complies",
+  "R-020": "unclear",
+  "R-021": "deviates",
+  "R-022": "complies",
+  "R-023": "missing",
+  "R-024": "missing",
+  "R-025": "complies",
+  "R-026": "complies"
+ }
+}

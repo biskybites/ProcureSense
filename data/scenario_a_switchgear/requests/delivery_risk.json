@@ -1,0 +1,3 @@
+{"schedule_doc": "scenario_a_switchgear/schedule.csv", "po_doc": "scenario_a_switchgear/purchase_orders.csv",
+ "notes_doc": "scenario_a_switchgear/vendor_notes.md", "as_of_date": "2027-03-15",
+ "upstream": {"compliance": {"vendor_id": "V-BRIGHTLINE", "blocking_deviation_req_ids": ["R-003", "R-006", "R-009", "R-018"], "resubmittal_likely": true}}}
