@@ -1,27 +1,54 @@
-# Evaluation report (scenario A)
 
-**Status of each number.** Measured = produced by running the code in this repo today. NOT YET MEASURED = needs a real model run (`make eval`).
+# Evaluation Report
 
-## Tool 4 Delivery Risk (no LLM) - measured
-Run: `make eval-nokey` (compliance handoff for V-BRIGHTLINE supplied as upstream).
-| Metric | Result |
-|---|---|
-| Top-3 recall of planted real risks | 3/3 |
-| Decoys in the top 5 | 0 of 4 |
-| False-alarm rate on decoys | 0.0 |
-| Level accuracy over the 9 labelled POs | 100% |
-| Spearman vs expected order of the 5 real risks | 1.0 |
-| Unlinked PO reported / inferred link flagged | yes / yes |
-| Warning-sign sources verified | 100% |
-**Caveat:** the schedule, POs and answer key were written by us together and the scoring weights were tuned on this same scenario, so these results show the logic works as designed, not that it generalises. There is no scenario B yet.
+## Evaluation setup
 
-## Tool 3 Lead Time (no LLM) - measured
-Leave-one-out over 13 sourced rows (6 equipment types): the hidden row's range overlapped the estimated P10-P90 in **8 of 11** testable cases (73%); mean interval width 26.7 weeks; abstains on an unknown equipment type (tested); same input gives the same quantiles (tested).
-Misses: ref-001, ref-003, ref-007 (sources that genuinely disagree with the others). With so few rows, evidence is reported as weak or moderate and ranges are widened.
+Offline tests use a scripted stand-in for the model, so they check application logic rather than actual model accuracy.
 
-## Tools 1 and 2 - NOT YET MEASURED with a real model
-`make eval` scores them against `ground_truth.json` (hidden-exclusion recall, leveled price error, per-requirement status accuracy, false-compliance rate, citation validity).
-In the offline test suite (a scripted fake LLM, so it tests our code, not a model) they reproduce the planted answers: 4/4 hidden exclusions, leveled prices exact, 26 requirements with zero false compliance. Paste the real-run numbers here after `make eval`, and run it 3 times to report the spread.
+Real-model configuration:
+- Model: openai/gpt-oss-120b
+- Provider: Groq
 
-## Failure analysis (fill after real runs, keep honest)
-Known gaps: no scenario B; tool 3's public evidence is thin and sometimes conflicting; tool 4's hedging rule is keyword-based; only markdown/CSV documents were exercised.
+## Tool 3: Lead Time
+
+Leave-one-out evaluation (no LLM):
+
+- Reference rows: 13
+- Equipment types: 6
+- Tested rows: 11
+- Interval overlap rate: 63.6% (7/11)
+- Mean interval width: 28.8 weeks
+- Abstains on unknown equipment type: True
+
+## Tool 4: Delivery Risk
+
+Rule-based evaluation (no LLM):
+
+- Top-3 recall: 1.00
+- Decoys in top 5: 0
+- False alarm rate: 0.00
+- Level accuracy: 1.00
+- Spearman correlation: 1.00
+- Unlinked OK: True
+- Inferred OK: True
+- Citation validity: 1.00
+
+These results apply to the evaluation scenario and do not establish
+equivalent real-world performance.
+
+## Tool 1: Bid Leveling
+
+Pending real-model run.
+
+## Tool 2: Compliance
+
+Pending evaluation.
+
+## What still goes wrong
+
+- A PO with status `on_hold` is not scored as risky.
+- A vendor quote far above an open-ended evidence range is labelled "within".
+- Two lead-time rows come from one article.
+- Tool 3 has no drivers for seismic, custom configuration or vendor backlog.
+- Lead-time evaluation has 7 of 11 intervals overlapping the hidden reference values.
+- The mean predicted interval width is 28.8 weeks, indicating relatively broad estimates.

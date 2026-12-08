@@ -65,6 +65,6 @@ All scenario documents are SYNTHETIC with fictional vendors. The lead-time refer
 - Tool 4 detects hedging language by keyword (not by an LLM); weights and the "sign points scaled by criticality" tweak are our tuning on the planted scenario.
 - Documents are markdown/CSV in the demo; the PDF/XLSX readers exist but were not exercised on real bids. Scanned PDFs/OCR are not supported.
 - This is a decision aid; a person must approve awards and submittals.
-
+docs/sample_outputs_offline was produced with a scripted model and is not an accuracy result
 ## Team
 <names, affiliations>

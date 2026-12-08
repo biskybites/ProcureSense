@@ -35,11 +35,31 @@ def load(path) -> list[Ref]:
     return out
 
 
+
+
+
+
 def age_months(as_of: str, order: date) -> float:
-    """as_of may be YYYY, YYYY-MM or YYYY-MM-DD. A missing month is taken as July, a missing day as the 15th (documented, symmetric)."""
-    p = [int(x) for x in as_of.split("-")] + [7, 15][len(as_of.split("-")) - 1:] if len(as_of.split("-")) < 3 else [int(x) for x in as_of.split("-")]
-    d = date(p[0], p[1] if len(p) > 1 else 7, p[2] if len(p) > 2 else 15)
+    """Calculate age in months using YYYY, YYYY-MM or YYYY-MM-DD."""
+    parts = as_of.strip().split("-")
+
+    try:
+        if len(parts) == 1:
+            d = date(int(parts[0]), 7, 15)
+        elif len(parts) == 2:
+            d = date(int(parts[0]), int(parts[1]), 15)
+        elif len(parts) == 3:
+            d = date(int(parts[0]), int(parts[1]), int(parts[2]))
+        else:
+            raise ValueError("Unexpected date format")
+
+    except ValueError as e:
+        raise ValueError(
+            f"Invalid reference as_of_date: {as_of!r}"
+        ) from e
+
     return (order - d).days / 30.44
+
 
 
 def _feat(a: str, b: str) -> float:
