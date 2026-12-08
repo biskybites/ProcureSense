@@ -1,0 +1,180 @@
+{
+ "tool": "lead_time",
+ "run_id": "7e39092af40d41bcaba8f9772b1e7bc7",
+ "status": "needs_human_review",
+ "confidence": 0.5,
+ "summary": "lv_switchgear: expect 20 to 84 weeks (median 52) from order, i.e. delivery between 2027-06-14 and 2028-09-04 (upper end is a lower bound). Evidence is weak (3 sourced rows). The quoted 36 weeks sits inside the evidence range (20-84 weeks).",
+ "result": {
+  "estimate": {
+   "p10_weeks": 20.0,
+   "p50_weeks": 52.0,
+   "p90_weeks": 84.0,
+   "p10_date": "2027-06-14",
+   "p50_date": "2028-01-24",
+   "p90_date": "2028-09-04",
+   "open_ended_upper": true
+  },
+  "drivers": [],
+  "driver_note": "Version 1 has no numeric driver multipliers (none are sourced). Configuration, voltage, rating band and region act through row similarity.",
+  "assumptions": [],
+  "reference_rows_used": [
+   {
+    "ref_id": "ref-001",
+    "similarity": 0.7,
+    "weight": 0.7,
+    "source_title": "Electrical Panel Lead Times in 2026: What Contractors and Facilities Managers Need to Know",
+    "source_publisher": "eCommerce Fastlane",
+    "url": "https://ecommercefastlane.com/electrical-panel-lead-times-contractors-facility-managers/",
+    "retrieved_on": "2026-12-06",
+    "low_weeks": 20.0,
+    "typical_weeks": null,
+    "high_weeks": 44.0,
+    "open_ended": false,
+    "snippet": "standard switchgear running roughly 20 to 44 weeks"
+   },
+   {
+    "ref_id": "ref-002",
+    "similarity": 0.625,
+    "weight": 0.625,
+    "source_title": "The wall after the wall: Why clearing the grid queue won't fix data center timelines",
+    "source_publisher": "Nexans",
+    "url": "https://www.nexans.com/?p=35662",
+    "retrieved_on": "2026-12-06",
+    "low_weeks": null,
+    "typical_weeks": 52.0,
+    "high_weeks": null,
+    "open_ended": false,
+    "snippet": "standard switchboards near 52 weeks, power circuit breaker switchboards past 84 weeks"
+   },
+   {
+    "ref_id": "ref-003",
+    "similarity": 0.7,
+    "weight": 0.7,
+    "source_title": "The wall after the wall: Why clearing the grid queue won't fix data center timelines",
+    "source_publisher": "Nexans",
+    "url": "https://www.nexans.com/?p=35662",
+    "retrieved_on": "2026-12-06",
+    "low_weeks": 84.0,
+    "typical_weeks": null,
+    "high_weeks": null,
+    "open_ended": true,
+    "snippet": "standard switchboards near 52 weeks, power circuit breaker switchboards past 84 weeks"
+   }
+  ],
+  "vendor_quote_check": {
+   "quoted_weeks": 36.0,
+   "position": "within",
+   "note": "The quoted 36 weeks sits inside the evidence range (20-84 weeks)."
+  },
+  "evidence_strength": "weak",
+  "evidence_reason": "only one row, or the sources conflict",
+  "what_would_narrow_the_range": [
+   "A written factory slot confirmation from the vendor",
+   "A recent quote for the same rating and configuration from a second vendor"
+  ],
+  "review_queue": [
+   {
+    "finding_id": "LT-F002",
+    "reason": "sources conflict",
+    "what_to_check": "Sources disagree (ref-001 vs ref-002, ref-001 vs ref-003, ref-002 vs ref-003): their ranges do not overlap, so the range was widened."
+   },
+   {
+    "finding_id": "LT-F001",
+    "reason": "evidence is weak",
+    "what_to_check": "Get a written factory slot confirmation or a recent quote for this exact equipment."
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "LT-F001",
+   "kind": "base_range",
+   "statement": "For lv_switchgear: P10 20, P50 52, P90 84 weeks (P90 is a lower bound: a source only says 'past/over N weeks'), widened to the min/max of the evidence because it is weak; built from 3 sourced row(s).",
+   "severity": "info",
+   "confidence": 0.8,
+   "sources": [
+    {
+     "doc_id": "reference/lead_time_reference.csv",
+     "locator": "row 2",
+     "quote": "standard switchgear running roughly 20 to 44 weeks",
+     "verified": true,
+     "url": "https://ecommercefastlane.com/electrical-panel-lead-times-contractors-facility-managers/",
+     "retrieved_on": "2026-12-06"
+    },
+    {
+     "doc_id": "reference/lead_time_reference.csv",
+     "locator": "row 3",
+     "quote": "standard switchboards near 52 weeks, power circuit breaker switchboards past 84 weeks",
+     "verified": true,
+     "url": "https://www.nexans.com/?p=35662",
+     "retrieved_on": "2026-12-06"
+    },
+    {
+     "doc_id": "reference/lead_time_reference.csv",
+     "locator": "row 4",
+     "quote": "standard switchboards near 52 weeks, power circuit breaker switchboards past 84 weeks",
+     "verified": true,
+     "url": "https://www.nexans.com/?p=35662",
+     "retrieved_on": "2026-12-06"
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "LT-F002",
+   "kind": "base_range",
+   "statement": "Sources disagree (ref-001 vs ref-002, ref-001 vs ref-003, ref-002 vs ref-003): their ranges do not overlap, so the range was widened.",
+   "severity": "medium",
+   "confidence": 0.7,
+   "sources": [
+    {
+     "doc_id": "reference/lead_time_reference.csv",
+     "locator": "row 2",
+     "quote": "standard switchgear running roughly 20 to 44 weeks",
+     "verified": true,
+     "url": "https://ecommercefastlane.com/electrical-panel-lead-times-contractors-facility-managers/",
+     "retrieved_on": "2026-12-06"
+    },
+    {
+     "doc_id": "reference/lead_time_reference.csv",
+     "locator": "row 3",
+     "quote": "standard switchboards near 52 weeks, power circuit breaker switchboards past 84 weeks",
+     "verified": true,
+     "url": "https://www.nexans.com/?p=35662",
+     "retrieved_on": "2026-12-06"
+    },
+    {
+     "doc_id": "reference/lead_time_reference.csv",
+     "locator": "row 4",
+     "quote": "standard switchboards near 52 weeks, power circuit breaker switchboards past 84 weeks",
+     "verified": true,
+     "url": "https://www.nexans.com/?p=35662",
+     "retrieved_on": "2026-12-06"
+    }
+   ],
+   "needs_human_review": true,
+   "review_reason": "sources conflict"
+  }
+ ],
+ "warnings": [],
+ "handoff": {
+  "equipment_type": "lv_switchgear",
+  "p10_weeks": 20.0,
+  "p50_weeks": 52.0,
+  "p90_weeks": 84.0,
+  "p50_date": "2028-01-24",
+  "p90_date": "2028-09-04",
+  "evidence_strength": "weak",
+  "quote_check": "within"
+ },
+ "meta": {
+  "model": "fake-model",
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "latency_s": 0.0,
+  "cost_usd_est": 0.0,
+  "schema_version": "1.0"
+ }
+}

@@ -1,0 +1,13 @@
+# Canonical scope items for equipment packages (guide 8.3). Extend freely.
+- {id: S-FREIGHT, label: Freight and offloading at site, synonyms: [delivery, shipping, transportation, FOB, ex-works, offloading, delivered to site]}
+- {id: S-COMMISSIONING, label: Start-up and commissioning support, synonyms: [startup, start-up, field service, energization support, commissioning]}
+- {id: S-FWT, label: Factory witness test, synonyms: [witness test, factory acceptance test, FAT, FWT]}
+- {id: S-SPARES, label: Spare parts / spare breakers, synonyms: [spares, spare breakers]}
+- {id: S-TRAINING, label: Operator training, synonyms: [training, owner training]}
+- {id: S-OM-MANUALS, label: O&M manuals and as-built drawings, synonyms: [manuals, O&M, as-built, drawings]}
+- {id: S-SEISMIC, label: Seismic certification, synonyms: [seismic, IBC, OSHPD, qualification]}
+- {id: S-WARRANTY, label: Warranty, synonyms: [guarantee, warranty period]}
+- {id: S-TAXES, label: Taxes and duties, synonyms: [tax, VAT, GST, duties]}
+- {id: S-BONDS-INS, label: Bonds and insurance, synonyms: [performance bond, insurance]}
+- {id: S-CRATING, label: Crating and storage, synonyms: [crating, packing, storage]}
+- {id: S-INSTALL-SUPERVISION, label: Installation supervision, synonyms: [supervision, installation support]}

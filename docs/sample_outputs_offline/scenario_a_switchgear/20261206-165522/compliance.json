@@ -1,0 +1,1272 @@
+{
+ "tool": "compliance",
+ "run_id": "fbe81f4346314ad0b5ab4c5721ab4519",
+ "status": "needs_human_review",
+ "confidence": 0.89,
+ "summary": "26 requirements checked: 17 comply, 5 deviate, 2 missing, 2 unclear. Overall: non compliant; blocking deviations R-003, R-006, R-009, R-018; missing mandatory items R-023, R-024. A resubmittal is likely. 2 item(s) need a person.",
+ "result": {
+  "requirements": [
+   {
+    "req_id": "R-001",
+    "clause_ref": "2.1.A",
+    "requirement_text": "System voltage shall be 480 V, three-phase, four-wire, 60 Hz.",
+    "mandatory": true,
+    "req_type": "numeric",
+    "expected": {
+     "operator": "==",
+     "value": 480.0,
+     "unit": "v",
+     "original": "480 V"
+    },
+    "status": "complies",
+    "submittal_value": {
+     "value": 480.0,
+     "unit": "v",
+     "original": "480 V"
+    },
+    "reasoning": "Submittal states 480 V; spec requires exactly 480 V.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 9-9",
+     "quote": "System voltage shall be 480 V, three-phase, four-wire, 60 Hz.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 7-7",
+      "quote": "| System voltage | 480 V, three-phase, four-wire, 60 Hz |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-002",
+    "clause_ref": "2.1.B",
+    "requirement_text": "Main bus shall be rated not less than 4000 A.",
+    "mandatory": true,
+    "req_type": "numeric",
+    "expected": {
+     "operator": ">=",
+     "value": 4000.0,
+     "unit": "a",
+     "original": "4000 A"
+    },
+    "status": "complies",
+    "submittal_value": {
+     "value": 4000.0,
+     "unit": "a",
+     "original": "4000 A"
+    },
+    "reasoning": "Submittal states 4000 A; spec requires not less than 4000 A.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 10-10",
+     "quote": "Main bus shall be rated not less than 4000 A.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 8-8",
+      "quote": "| Main bus rating | 4000 A |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-003",
+    "clause_ref": "2.1.C",
+    "requirement_text": "Short-circuit current rating shall be not less than 65 kA.",
+    "mandatory": true,
+    "req_type": "numeric",
+    "expected": {
+     "operator": ">=",
+     "value": 65.0,
+     "unit": "ka",
+     "original": "65 kA"
+    },
+    "status": "deviates",
+    "submittal_value": {
+     "value": 50.0,
+     "unit": "ka",
+     "original": "50 kA"
+    },
+    "reasoning": "Submittal states 50 kA; spec requires not less than 65 kA.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 11-11",
+     "quote": "Short-circuit current rating shall be not less than 65 kA.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 9-9",
+      "quote": "| Short-circuit current rating | 50 kA |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": "CP-F001"
+   },
+   {
+    "req_id": "R-004",
+    "clause_ref": "2.1.D",
+    "requirement_text": "Short-time withstand rating shall be not less than 65 kA.",
+    "mandatory": true,
+    "req_type": "numeric",
+    "expected": {
+     "operator": ">=",
+     "value": 65.0,
+     "unit": "ka",
+     "original": "65 kA"
+    },
+    "status": "complies",
+    "submittal_value": {
+     "value": 65000.0,
+     "unit": "a",
+     "original": "65,000 A"
+    },
+    "reasoning": "Submittal states 65,000 A; spec requires not less than 65 kA (compared after unit conversion).",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 12-12",
+     "quote": "Short-time withstand rating shall be not less than 65 kA.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 10-10",
+      "quote": "| Short-time withstand rating | 65,000 A |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 0.925,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-005",
+    "clause_ref": "2.1.E",
+    "requirement_text": "Main bus shall be copper.",
+    "mandatory": true,
+    "req_type": "feature",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Submittal addresses 2.1.E.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 13-13",
+     "quote": "Main bus shall be copper.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 11-11",
+      "quote": "| Bus material | Copper, tin-plated |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 0.875,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-006",
+    "clause_ref": "2.1.F",
+    "requirement_text": "Overall lineup depth shall not exceed 48 in.",
+    "mandatory": true,
+    "req_type": "numeric",
+    "expected": {
+     "operator": "<=",
+     "value": 48.0,
+     "unit": "in",
+     "original": "48 in"
+    },
+    "status": "deviates",
+    "submittal_value": {
+     "value": 54.0,
+     "unit": "in",
+     "original": "54 in"
+    },
+    "reasoning": "Submittal states 54 in; spec requires not more than 48 in.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 14-14",
+     "quote": "Overall lineup depth shall not exceed 48 in.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 12-12",
+      "quote": "| Lineup depth | 54 in |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": "CP-F002"
+   },
+   {
+    "req_id": "R-007",
+    "clause_ref": "2.1.G",
+    "requirement_text": "Overall lineup height shall not exceed 90 in.",
+    "mandatory": true,
+    "req_type": "numeric",
+    "expected": {
+     "operator": "<=",
+     "value": 90.0,
+     "unit": "in",
+     "original": "90 in"
+    },
+    "status": "complies",
+    "submittal_value": {
+     "value": 86.0,
+     "unit": "in",
+     "original": "86 in"
+    },
+    "reasoning": "Submittal states 86 in; spec requires not more than 90 in.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 15-15",
+     "quote": "Overall lineup height shall not exceed 90 in.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 13-13",
+      "quote": "| Lineup height | 86 in |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-008",
+    "clause_ref": "2.2.A",
+    "requirement_text": "Switchgear shall be listed to UL 1558.",
+    "mandatory": true,
+    "req_type": "standard",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": "UL 1558"
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Ul 1558 listed.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 18-18",
+     "quote": "Switchgear shall be listed to UL 1558.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 14-14",
+      "quote": "| Listing | UL 1558 |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-009",
+    "clause_ref": "2.2.B",
+    "requirement_text": "Switchgear shall be constructed to ANSI/IEEE C37.20.1-2015.",
+    "mandatory": true,
+    "req_type": "standard",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": "ANSI/IEEE C37.20.1-2015"
+    },
+    "status": "deviates",
+    "submittal_value": null,
+    "reasoning": "Submittal lists the 2002 edition; spec requires 2015.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 19-19",
+     "quote": "Switchgear shall be constructed to ANSI/IEEE C37.20.1-2015.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 15-15",
+      "quote": "| Construction standard | IEEE C37.20.1-2002 |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 0.875,
+    "needs_human_review": false,
+    "finding_id": "CP-F003"
+   },
+   {
+    "req_id": "R-010",
+    "clause_ref": "2.2.C",
+    "requirement_text": "Enclosures shall be NEMA 1.",
+    "mandatory": true,
+    "req_type": "standard",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": "NEMA 1"
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Nema 1 listed.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 20-20",
+     "quote": "Enclosures shall be NEMA 1.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 16-16",
+      "quote": "| Enclosure | NEMA 1 |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-011",
+    "clause_ref": "2.3.A",
+    "requirement_text": "Main breaker shall be a draw-out, electrically operated power circuit breaker.",
+    "mandatory": true,
+    "req_type": "feature",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Submittal addresses 2.3.A.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 23-23",
+     "quote": "Main breaker shall be a draw-out, electrically operated power circuit breaker.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 17-17",
+      "quote": "| Main breaker | Draw-out, electrically operated power circuit breaker |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-012",
+    "clause_ref": "2.3.B",
+    "requirement_text": "Feeder breakers shall be draw-out type.",
+    "mandatory": true,
+    "req_type": "feature",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Submittal addresses 2.3.B.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 24-24",
+     "quote": "Feeder breakers shall be draw-out type.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 18-18",
+      "quote": "| Feeder breakers | Draw-out type |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-013",
+    "clause_ref": "2.3.C",
+    "requirement_text": "Provide zone-selective interlocking between main and feeder breakers.",
+    "mandatory": true,
+    "req_type": "feature",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Submittal addresses 2.3.C.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 25-25",
+     "quote": "Provide zone-selective interlocking between main and feeder breakers.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 19-19",
+      "quote": "| Zone-selective interlocking | Provided, main to feeder breakers |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 0.875,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-014",
+    "clause_ref": "2.3.D",
+    "requirement_text": "Trip units shall be solid-state with long-time, short-time, instantaneous and ground-fault protection.",
+    "mandatory": true,
+    "req_type": "feature",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Submittal addresses 2.3.D.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 26-26",
+     "quote": "Trip units shall be solid-state with long-time, short-time, instantaneous and ground-fault protection.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 20-20",
+      "quote": "| Trip units | Solid-state with long-time, short-time, instantaneous and ground-fault protection |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-015",
+    "clause_ref": "2.4.A",
+    "requirement_text": "Provide a digital power meter on the main breaker.",
+    "mandatory": true,
+    "req_type": "feature",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Submittal addresses 2.4.A.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 29-29",
+     "quote": "Provide a digital power meter on the main breaker.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 21-21",
+      "quote": "| Metering | Digital power meter on main breaker |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-016",
+    "clause_ref": "2.4.B",
+    "requirement_text": "Current transformers shall have a 5 A secondary.",
+    "mandatory": true,
+    "req_type": "numeric",
+    "expected": {
+     "operator": "==",
+     "value": 5.0,
+     "unit": "a",
+     "original": "5 A"
+    },
+    "status": "complies",
+    "submittal_value": {
+     "value": 5.0,
+     "unit": "a",
+     "original": "5 A"
+    },
+    "reasoning": "Submittal states 5 A; spec requires exactly 5 A.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 30-30",
+     "quote": "Current transformers shall have a 5 A secondary.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 22-22",
+      "quote": "| CT secondary | 5 A |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-017",
+    "clause_ref": "2.4.C",
+    "requirement_text": "Control relays shall be Model CR-100 or equal.",
+    "mandatory": true,
+    "req_type": "text",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "unclear",
+    "submittal_value": null,
+    "reasoning": "Spec allows 'or equal'; an engineer must judge whether the offered item is equal.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 31-31",
+     "quote": "Control relays shall be Model CR-100 or equal.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 23-23",
+      "quote": "| Control relays | Model CR-200 |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 0.875,
+    "needs_human_review": true,
+    "finding_id": "CP-F004"
+   },
+   {
+    "req_id": "R-018",
+    "clause_ref": "2.5.A",
+    "requirement_text": "Finish shall be ANSI 61 light gray.",
+    "mandatory": true,
+    "req_type": "feature",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "deviates",
+    "submittal_value": null,
+    "reasoning": "Vendor-declared exception: Exception: finish colour will be RAL 7035 light grey in lieu of ANSI 61 light gray.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 34-34",
+     "quote": "Finish shall be ANSI 61 light gray.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 24-24",
+      "quote": "| Finish | Light gray powder coat |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     },
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 33-33",
+      "quote": "Exception: finish colour will be RAL 7035 light grey in lieu of ANSI 61 light gray.",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": "CP-F005"
+   },
+   {
+    "req_id": "R-019",
+    "clause_ref": "2.5.B",
+    "requirement_text": "Bus insulation shall not contain asbestos.",
+    "mandatory": true,
+    "req_type": "feature",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Submittal addresses 2.5.B.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 35-35",
+     "quote": "Bus insulation shall not contain asbestos.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 25-25",
+      "quote": "| Insulation | Asbestos-free |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-020",
+    "clause_ref": "2.5.C",
+    "requirement_text": "Wiring and terminations shall comply with Section 26 05 19.",
+    "mandatory": true,
+    "req_type": "text",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "unclear",
+    "submittal_value": null,
+    "reasoning": "This requirement refers to another section that is not part of the documents provided; a person must check it.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 36-36",
+     "quote": "Wiring and terminations shall comply with Section 26 05 19.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [],
+    "confidence": 0.7,
+    "needs_human_review": true,
+    "finding_id": "CP-F006"
+   },
+   {
+    "req_id": "R-021",
+    "clause_ref": "2.6.A",
+    "requirement_text": "Arc-flash maintenance switches should be provided on feeder breakers.",
+    "mandatory": false,
+    "req_type": "feature",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "deviates",
+    "submittal_value": null,
+    "reasoning": "Submittal addresses 2.6.A.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 39-39",
+     "quote": "Arc-flash maintenance switches should be provided on feeder breakers.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 26-26",
+      "quote": "| Arc-flash maintenance switch | Not offered in base scope |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 0.925,
+    "needs_human_review": false,
+    "finding_id": "CP-F007"
+   },
+   {
+    "req_id": "R-022",
+    "clause_ref": "2.6.B",
+    "requirement_text": "Provide space heaters in each vertical section.",
+    "mandatory": true,
+    "req_type": "feature",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Submittal addresses 2.6.B.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 40-40",
+     "quote": "Provide space heaters in each vertical section.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 27-27",
+      "quote": "| Space heaters | Provided, one per vertical section |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 0.875,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-023",
+    "clause_ref": "2.7.A",
+    "requirement_text": "Submit a certified factory test report.",
+    "mandatory": true,
+    "req_type": "deliverable",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "missing",
+    "submittal_value": null,
+    "reasoning": "Nothing in the submittal addresses this requirement (searched twice).",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 43-43",
+     "quote": "Submit a certified factory test report.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [],
+    "confidence": 0.75,
+    "needs_human_review": false,
+    "finding_id": "CP-F008"
+   },
+   {
+    "req_id": "R-024",
+    "clause_ref": "2.7.B",
+    "requirement_text": "Submit a seismic qualification certificate for the installation location.",
+    "mandatory": true,
+    "req_type": "deliverable",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "missing",
+    "submittal_value": null,
+    "reasoning": "Nothing in the submittal addresses this requirement (searched twice).",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 44-44",
+     "quote": "Submit a seismic qualification certificate for the installation location.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [],
+    "confidence": 0.75,
+    "needs_human_review": false,
+    "finding_id": "CP-F009"
+   },
+   {
+    "req_id": "R-025",
+    "clause_ref": "2.7.C",
+    "requirement_text": "Submit operation and maintenance manuals before shipment.",
+    "mandatory": true,
+    "req_type": "deliverable",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Submittal addresses 2.7.C.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 45-45",
+     "quote": "Submit operation and maintenance manuals before shipment.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 28-28",
+      "quote": "| O&M manuals | Submitted with this package, tab 9 |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 0.875,
+    "needs_human_review": false,
+    "finding_id": null
+   },
+   {
+    "req_id": "R-026",
+    "clause_ref": "2.7.D",
+    "requirement_text": "Submit shop drawings showing one-line diagram, elevations and plan.",
+    "mandatory": true,
+    "req_type": "deliverable",
+    "expected": {
+     "operator": null,
+     "value": null,
+     "unit": null,
+     "original": null
+    },
+    "status": "complies",
+    "submittal_value": null,
+    "reasoning": "Submittal addresses 2.7.D.",
+    "spec_source": {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 46-46",
+     "quote": "Submit shop drawings showing one-line diagram, elevations and plan.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "submittal_sources": [
+     {
+      "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+      "locator": "line 29-29",
+      "quote": "| Shop drawings | Submitted, drawings 1 to 6 |",
+      "verified": true,
+      "url": null,
+      "retrieved_on": null
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "finding_id": null
+   }
+  ],
+  "summary": {
+   "total": 26,
+   "complies": 17,
+   "deviates": 5,
+   "missing": 2,
+   "unclear": 2,
+   "mandatory_deviations": 4,
+   "mandatory_missing": 2,
+   "overall_status": "non_compliant"
+  },
+  "vendor_exceptions": [
+   {
+    "text": "Exception | Exception: finish colour will be RAL 7035 light grey in lieu of ANSI 61 light gray.",
+    "clarification_only": false,
+    "touches_req_ids": [
+     "R-018"
+    ],
+    "source": {
+     "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+     "locator": "line 33-33",
+     "quote": "Exception: finish colour will be RAL 7035 light grey in lieu of ANSI 61 light gray."
+    }
+   }
+  ],
+  "review_queue": [
+   {
+    "finding_id": "CP-F004",
+    "reason": "unclear: needs an engineer",
+    "what_to_check": "2.4.C: Spec allows 'or equal'; an engineer must judge whether the offered item is equal."
+   },
+   {
+    "finding_id": "CP-F006",
+    "reason": "unclear: needs an engineer",
+    "what_to_check": "2.5.C: This requirement refers to another section that is not part of the documents provided; a person must check it."
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "CP-F001",
+   "kind": "deviation",
+   "statement": "2.1.C: Submittal states 50 kA; spec requires not less than 65 kA.",
+   "severity": "high",
+   "confidence": 1.0,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 11-11",
+     "quote": "Short-circuit current rating shall be not less than 65 kA.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+     "locator": "line 9-9",
+     "quote": "| Short-circuit current rating | 50 kA |",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "CP-F002",
+   "kind": "deviation",
+   "statement": "2.1.F: Submittal states 54 in; spec requires not more than 48 in.",
+   "severity": "high",
+   "confidence": 1.0,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 14-14",
+     "quote": "Overall lineup depth shall not exceed 48 in.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+     "locator": "line 12-12",
+     "quote": "| Lineup depth | 54 in |",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "CP-F003",
+   "kind": "edition_mismatch",
+   "statement": "2.2.B: Submittal lists the 2002 edition; spec requires 2015.",
+   "severity": "high",
+   "confidence": 0.875,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 19-19",
+     "quote": "Switchgear shall be constructed to ANSI/IEEE C37.20.1-2015.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+     "locator": "line 15-15",
+     "quote": "| Construction standard | IEEE C37.20.1-2002 |",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "CP-F004",
+   "kind": "unclear_item",
+   "statement": "2.4.C: Spec allows 'or equal'; an engineer must judge whether the offered item is equal.",
+   "severity": "medium",
+   "confidence": 0.875,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 31-31",
+     "quote": "Control relays shall be Model CR-100 or equal.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+     "locator": "line 23-23",
+     "quote": "| Control relays | Model CR-200 |",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": true,
+   "review_reason": "unclear: needs an engineer"
+  },
+  {
+   "id": "CP-F005",
+   "kind": "vendor_exception",
+   "statement": "2.5.A: Vendor-declared exception: Exception: finish colour will be RAL 7035 light grey in lieu of ANSI 61 light gray.",
+   "severity": "high",
+   "confidence": 1.0,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 34-34",
+     "quote": "Finish shall be ANSI 61 light gray.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+     "locator": "line 24-24",
+     "quote": "| Finish | Light gray powder coat |",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+     "locator": "line 33-33",
+     "quote": "Exception: finish colour will be RAL 7035 light grey in lieu of ANSI 61 light gray.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "CP-F006",
+   "kind": "unclear_item",
+   "statement": "2.5.C: This requirement refers to another section that is not part of the documents provided; a person must check it.",
+   "severity": "medium",
+   "confidence": 0.7,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 36-36",
+     "quote": "Wiring and terminations shall comply with Section 26 05 19.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": true,
+   "review_reason": "unclear: needs an engineer"
+  },
+  {
+   "id": "CP-F007",
+   "kind": "deviation",
+   "statement": "2.6.A: Submittal addresses 2.6.A.",
+   "severity": "low",
+   "confidence": 0.925,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 39-39",
+     "quote": "Arc-flash maintenance switches should be provided on feeder breakers.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/submittals/submittal_brightline.md",
+     "locator": "line 26-26",
+     "quote": "| Arc-flash maintenance switch | Not offered in base scope |",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "CP-F008",
+   "kind": "missing_item",
+   "statement": "2.7.A: nothing in the submittal addresses 'Submit a certified factory test report.'.",
+   "severity": "medium",
+   "confidence": 0.75,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 43-43",
+     "quote": "Submit a certified factory test report.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "CP-F009",
+   "kind": "missing_item",
+   "statement": "2.7.B: nothing in the submittal addresses 'Submit a seismic qualification certificate for the installation location.'.",
+   "severity": "medium",
+   "confidence": 0.75,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/spec_section.md",
+     "locator": "line 44-44",
+     "quote": "Submit a seismic qualification certificate for the installation location.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  }
+ ],
+ "warnings": [],
+ "handoff": {
+  "vendor_id": "V-BRIGHTLINE",
+  "overall_status": "non_compliant",
+  "blocking_deviation_req_ids": [
+   "R-003",
+   "R-006",
+   "R-009",
+   "R-018"
+  ],
+  "missing_req_ids": [
+   "R-023",
+   "R-024"
+  ],
+  "resubmittal_likely": true
+ },
+ "meta": {
+  "model": "fake-model",
+  "llm_calls": 8,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "latency_s": 0.0,
+  "cost_usd_est": 0.0,
+  "schema_version": "1.0"
+ }
+}

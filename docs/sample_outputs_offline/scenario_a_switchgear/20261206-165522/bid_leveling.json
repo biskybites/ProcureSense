@@ -1,0 +1,1071 @@
+{
+ "tool": "bid_leveling",
+ "run_id": "f4a8838d774b48a5bdf5b054b4049e27",
+ "status": "ok",
+ "confidence": 0.97,
+ "summary": "3 bids compared on 8 required scope items; 4 hidden exclusion(s) found. Lowest as quoted: V-APEX; lowest after leveling: V-BRIGHTLINE. Recommendation: recommend with conditions for V-BRIGHTLINE.",
+ "result": {
+  "scope_matrix": [
+   {
+    "scope_item_id": "S-FREIGHT",
+    "label": "Freight and offloading at site",
+    "required": true,
+    "cells": {
+     "V-APEX": {
+      "status": "excluded",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+        "locator": "line 17-17",
+        "quote": "Pricing is FOB factory. Freight and offloading by others.",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": "BL-F002"
+     },
+     "V-BRIGHTLINE": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 7-7",
+        "quote": "Freight and offloading at site | USD 48,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-COBALT": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+        "locator": "line 11-11",
+        "quote": "Freight and offloading at site | USD 52,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     }
+    }
+   },
+   {
+    "scope_item_id": "S-FWT",
+    "label": "Factory witness test",
+    "required": true,
+    "cells": {
+     "V-APEX": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+        "locator": "line 8-8",
+        "quote": "complete with factory witness test",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-BRIGHTLINE": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 6-6",
+        "quote": "with factory witness test",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-COBALT": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+        "locator": "line 10-10",
+        "quote": "incl. factory witness test",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     }
+    }
+   },
+   {
+    "scope_item_id": "S-COMMISSIONING",
+    "label": "Start-up and commissioning support",
+    "required": true,
+    "cells": {
+     "V-APEX": {
+      "status": "excluded",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+        "locator": "line 18-18",
+        "quote": "Start-up and commissioning is not included and is available on request.",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": "BL-F003"
+     },
+     "V-BRIGHTLINE": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 8-8",
+        "quote": "Start-up and commissioning, one visit | USD 62,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-COBALT": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+        "locator": "line 12-12",
+        "quote": "Start-up and commissioning | USD 66,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     }
+    }
+   },
+   {
+    "scope_item_id": "S-SPARES",
+    "label": "Spare parts / spare breakers",
+    "required": true,
+    "cells": {
+     "V-APEX": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+        "locator": "line 9-9",
+        "quote": "Two spare breakers per frame size | included",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-BRIGHTLINE": {
+      "status": "excluded",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 16-16",
+        "quote": "Spare breakers are excluded from this proposal",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": "BL-F005"
+     },
+     "V-COBALT": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+        "locator": "line 14-14",
+        "quote": "Two spare breakers per frame size | included",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     }
+    }
+   },
+   {
+    "scope_item_id": "S-TRAINING",
+    "label": "Operator training",
+    "required": true,
+    "cells": {
+     "V-APEX": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+        "locator": "line 10-10",
+        "quote": "Operator training, 4 hours | USD 12,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-BRIGHTLINE": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 9-9",
+        "quote": "Operator training, 4 hours | USD 14,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-COBALT": {
+      "status": "excluded",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+        "locator": "line 22-22",
+        "quote": "Operator training is excluded.",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": "BL-F006"
+     }
+    }
+   },
+   {
+    "scope_item_id": "S-OM-MANUALS",
+    "label": "O&M manuals and as-built drawings",
+    "required": true,
+    "cells": {
+     "V-APEX": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+        "locator": "line 11-11",
+        "quote": "Operation and maintenance manuals and as-built drawings | included",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-BRIGHTLINE": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 11-11",
+        "quote": "Operation and maintenance manuals and as-built drawings | included",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-COBALT": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+        "locator": "line 15-15",
+        "quote": "Operation and maintenance manuals and as-built drawings | included",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     }
+    }
+   },
+   {
+    "scope_item_id": "S-SEISMIC",
+    "label": "Seismic certification",
+    "required": true,
+    "cells": {
+     "V-APEX": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+        "locator": "line 12-12",
+        "quote": "Seismic certification | USD 48,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-BRIGHTLINE": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 10-10",
+        "quote": "Seismic certification | USD 45,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-COBALT": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+        "locator": "line 13-13",
+        "quote": "Seismic certification | USD 50,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     }
+    }
+   },
+   {
+    "scope_item_id": "S-WARRANTY",
+    "label": "Warranty",
+    "required": true,
+    "cells": {
+     "V-APEX": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+        "locator": "line 22-22",
+        "quote": "Warranty: 24 months from energization.",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-BRIGHTLINE": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 21-21",
+        "quote": "Warranty: 24 months from energization.",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     },
+     "V-COBALT": {
+      "status": "included",
+      "note": "",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+        "locator": "line 25-25",
+        "quote": "Warranty: 24 months from energization.",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ],
+      "finding_id": null
+     }
+    }
+   },
+   {
+    "scope_item_id": "S-TAXES",
+    "label": "Taxes and duties",
+    "required": false,
+    "cells": {
+     "V-APEX": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     },
+     "V-BRIGHTLINE": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     },
+     "V-COBALT": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     }
+    }
+   },
+   {
+    "scope_item_id": "S-BONDS-INS",
+    "label": "Bonds and insurance",
+    "required": false,
+    "cells": {
+     "V-APEX": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     },
+     "V-BRIGHTLINE": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     },
+     "V-COBALT": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     }
+    }
+   },
+   {
+    "scope_item_id": "S-CRATING",
+    "label": "Crating and storage",
+    "required": false,
+    "cells": {
+     "V-APEX": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     },
+     "V-BRIGHTLINE": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     },
+     "V-COBALT": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     }
+    }
+   },
+   {
+    "scope_item_id": "S-INSTALL-SUPERVISION",
+    "label": "Installation supervision",
+    "required": false,
+    "cells": {
+     "V-APEX": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     },
+     "V-BRIGHTLINE": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     },
+     "V-COBALT": {
+      "status": "not_mentioned",
+      "note": "",
+      "sources": [],
+      "finding_id": null
+     }
+    }
+   }
+  ],
+  "price_table": [
+   {
+    "vendor_id": "V-APEX",
+    "currency": "USD",
+    "base_price": 1230000.0,
+    "base_price_source": {
+     "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+     "locator": "line 14-14",
+     "quote": "Total base price: USD 1,230,000",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "adders": [
+     {
+      "scope_item_id": "S-FREIGHT",
+      "amount": 50000.0,
+      "basis": "priced_in_other_bid",
+      "reference_vendor_id": "V-BRIGHTLINE,V-COBALT",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 7-7",
+        "quote": "Freight and offloading at site | USD 48,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       },
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+        "locator": "line 11-11",
+        "quote": "Freight and offloading at site | USD 52,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     },
+     {
+      "scope_item_id": "S-COMMISSIONING",
+      "amount": 64000.0,
+      "basis": "priced_in_other_bid",
+      "reference_vendor_id": "V-BRIGHTLINE,V-COBALT",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 8-8",
+        "quote": "Start-up and commissioning, one visit | USD 62,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       },
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+        "locator": "line 12-12",
+        "quote": "Start-up and commissioning | USD 66,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     }
+    ],
+    "leveled_price": 1344000.0,
+    "unpriced_gaps": [],
+    "price_comparable": true
+   },
+   {
+    "vendor_id": "V-BRIGHTLINE",
+    "currency": "USD",
+    "base_price": 1240000.0,
+    "base_price_source": {
+     "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+     "locator": "line 13-13",
+     "quote": "Total base price: USD 1,240,000",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "adders": [
+     {
+      "scope_item_id": "S-SPARES",
+      "amount": 52000.0,
+      "basis": "priced_by_vendor_in_own_bid",
+      "reference_vendor_id": "V-BRIGHTLINE",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 16-16",
+        "quote": "can be added as an option at USD 52,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     }
+    ],
+    "leveled_price": 1292000.0,
+    "unpriced_gaps": [],
+    "price_comparable": true
+   },
+   {
+    "vendor_id": "V-COBALT",
+    "currency": "USD",
+    "base_price": 1520000.0,
+    "base_price_source": {
+     "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+     "locator": "line 17-17",
+     "quote": "Total base price: USD 1,520,000",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    "adders": [
+     {
+      "scope_item_id": "S-TRAINING",
+      "amount": 13000.0,
+      "basis": "priced_in_other_bid",
+      "reference_vendor_id": "V-APEX,V-BRIGHTLINE",
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+        "locator": "line 10-10",
+        "quote": "Operator training, 4 hours | USD 12,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       },
+       {
+        "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+        "locator": "line 9-9",
+        "quote": "Operator training, 4 hours | USD 14,000",
+        "verified": true,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     }
+    ],
+    "leveled_price": 1533000.0,
+    "unpriced_gaps": [],
+    "price_comparable": true
+   }
+  ],
+  "terms": {
+   "V-APEX": {
+    "quoted_lead_time_weeks": {
+     "value": 28.0,
+     "original_text": "28 weeks",
+     "sources": [
+      {
+       "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+       "locator": "line 21-21",
+       "quote": "Delivery: 28 weeks from receipt",
+       "verified": true,
+       "url": null,
+       "retrieved_on": null
+      }
+     ]
+    },
+    "price_validity_days": {
+     "value": 30,
+     "original_text": "30 days",
+     "sources": [
+      {
+       "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+       "locator": "line 19-19",
+       "quote": "Prices valid for 30 days",
+       "verified": true,
+       "url": null,
+       "retrieved_on": null
+      }
+     ]
+    },
+    "warranty_months": {
+     "value": 24,
+     "original_text": "24 months",
+     "sources": [
+      {
+       "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+       "locator": "line 22-22",
+       "quote": "Warranty: 24 months",
+       "verified": true,
+       "url": null,
+       "retrieved_on": null
+      }
+     ]
+    },
+    "escalation_clause": {
+     "value": null,
+     "original_text": null,
+     "sources": []
+    }
+   },
+   "V-BRIGHTLINE": {
+    "quoted_lead_time_weeks": {
+     "value": 36.0,
+     "original_text": "36 weeks",
+     "sources": [
+      {
+       "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+       "locator": "line 20-20",
+       "quote": "Lead time: 36 weeks",
+       "verified": true,
+       "url": null,
+       "retrieved_on": null
+      }
+     ]
+    },
+    "price_validity_days": {
+     "value": 90,
+     "original_text": "90 days",
+     "sources": [
+      {
+       "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+       "locator": "line 19-19",
+       "quote": "Prices valid for 90 days",
+       "verified": true,
+       "url": null,
+       "retrieved_on": null
+      }
+     ]
+    },
+    "warranty_months": {
+     "value": 24,
+     "original_text": "24 months",
+     "sources": [
+      {
+       "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+       "locator": "line 21-21",
+       "quote": "Warranty: 24 months",
+       "verified": true,
+       "url": null,
+       "retrieved_on": null
+      }
+     ]
+    },
+    "escalation_clause": {
+     "value": null,
+     "original_text": null,
+     "sources": []
+    }
+   },
+   "V-COBALT": {
+    "quoted_lead_time_weeks": {
+     "value": 24.0,
+     "original_text": "24 weeks",
+     "sources": [
+      {
+       "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+       "locator": "line 24-24",
+       "quote": "Delivery: 24 weeks",
+       "verified": true,
+       "url": null,
+       "retrieved_on": null
+      }
+     ]
+    },
+    "price_validity_days": {
+     "value": 60,
+     "original_text": "60 days",
+     "sources": [
+      {
+       "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+       "locator": "line 23-23",
+       "quote": "Prices valid for 60 days",
+       "verified": true,
+       "url": null,
+       "retrieved_on": null
+      }
+     ]
+    },
+    "warranty_months": {
+     "value": 24,
+     "original_text": "24 months",
+     "sources": [
+      {
+       "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+       "locator": "line 25-25",
+       "quote": "Warranty: 24 months",
+       "verified": true,
+       "url": null,
+       "retrieved_on": null
+      }
+     ]
+    },
+    "escalation_clause": {
+     "value": null,
+     "original_text": null,
+     "sources": []
+    }
+   }
+  },
+  "ranking": [
+   {
+    "vendor_id": "V-BRIGHTLINE",
+    "score": 0.8958,
+    "score_breakdown": {
+     "price": 1.0,
+     "scope": 0.875,
+     "schedule": 0.6667
+    },
+    "rank": 1,
+    "reasons": [
+     "Open issues: BL-F005"
+    ]
+   },
+   {
+    "vendor_id": "V-COBALT",
+    "score": 0.8839,
+    "score_breakdown": {
+     "price": 0.8428,
+     "scope": 0.875,
+     "schedule": 1.0
+    },
+    "rank": 2,
+    "reasons": [
+     "Open issues: BL-F006, BL-F007, BL-F008"
+    ]
+   },
+   {
+    "vendor_id": "V-APEX",
+    "score": 0.8771,
+    "score_breakdown": {
+     "price": 0.9613,
+     "scope": 0.75,
+     "schedule": 0.8571
+    },
+    "rank": 3,
+    "reasons": [
+     "Open issues: BL-F001, BL-F002, BL-F003, BL-F004"
+    ]
+   }
+  ],
+  "recommendation": {
+   "decision": "recommend_with_conditions",
+   "vendor_id": "V-BRIGHTLINE",
+   "rationale": [
+    "V-BRIGHTLINE has the best overall score (0.8958); breakdown {'price': 1.0, 'scope': 0.875, 'schedule': 0.6667}.",
+    "Leveled price 1,292,000 versus lowest-as-quoted vendor V-APEX."
+   ],
+   "conditions": [
+    "Clarify before award: V-BRIGHTLINE does not include Spare parts / spare breakers (excluded)."
+   ]
+  },
+  "unmapped_priced_lines": {},
+  "review_queue": []
+ },
+ "findings": [
+  {
+   "id": "BL-F001",
+   "kind": "price_qualification",
+   "statement": "V-APEX has a price condition: escalation after 60 days",
+   "severity": "medium",
+   "confidence": 0.875,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+     "locator": "line 20-20",
+     "quote": "Price subject to escalation after 60 days per the producer price index.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "BL-F002",
+   "kind": "hidden_exclusion",
+   "statement": "V-APEX does not include Freight and offloading at site (excluded).",
+   "severity": "high",
+   "confidence": 1.0,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+     "locator": "line 17-17",
+     "quote": "Pricing is FOB factory. Freight and offloading by others.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "BL-F003",
+   "kind": "hidden_exclusion",
+   "statement": "V-APEX does not include Start-up and commissioning support (excluded).",
+   "severity": "high",
+   "confidence": 1.0,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+     "locator": "line 18-18",
+     "quote": "Start-up and commissioning is not included and is available on request.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "BL-F004",
+   "kind": "price_qualification",
+   "statement": "V-APEX price validity (30 days) is shorter than the RFQ asks (90 days).",
+   "severity": "medium",
+   "confidence": 1.0,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/bids/bid_apex.md",
+     "locator": "line 19-19",
+     "quote": "Prices valid for 30 days",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "BL-F005",
+   "kind": "hidden_exclusion",
+   "statement": "V-BRIGHTLINE does not include Spare parts / spare breakers (excluded).",
+   "severity": "high",
+   "confidence": 1.0,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/bids/bid_brightline.md",
+     "locator": "line 16-16",
+     "quote": "Spare breakers are excluded from this proposal",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "BL-F006",
+   "kind": "hidden_exclusion",
+   "statement": "V-COBALT does not include Operator training (excluded).",
+   "severity": "high",
+   "confidence": 1.0,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+     "locator": "line 22-22",
+     "quote": "Operator training is excluded.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "BL-F007",
+   "kind": "non_conforming_item",
+   "statement": "V-COBALT offers 3200 A for main bus rating, lineup 2; the RFQ requires 4000 A.",
+   "severity": "high",
+   "confidence": 0.875,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+     "locator": "line 7-7",
+     "quote": "Lineup 2 | main bus | 3200 A | 65 kA",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "BL-F008",
+   "kind": "price_qualification",
+   "statement": "V-COBALT price validity (60 days) is shorter than the RFQ asks (90 days).",
+   "severity": "medium",
+   "confidence": 1.0,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/bids/bid_cobalt.md",
+     "locator": "line 23-23",
+     "quote": "Prices valid for 60 days",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  }
+ ],
+ "warnings": [
+  "V-APEX: price condition found only by the keyword guard: escalation after 60 days"
+ ],
+ "handoff": {
+  "package_id": "PKG-SWGR-001",
+  "recommended_vendor_id": "V-BRIGHTLINE",
+  "decision": "recommend_with_conditions",
+  "ranking": [
+   {
+    "vendor_id": "V-BRIGHTLINE",
+    "leveled_price": 1292000.0,
+    "currency": "USD",
+    "quoted_lead_time_weeks": 36.0,
+    "price_comparable": true
+   },
+   {
+    "vendor_id": "V-COBALT",
+    "leveled_price": 1533000.0,
+    "currency": "USD",
+    "quoted_lead_time_weeks": 24.0,
+    "price_comparable": true
+   },
+   {
+    "vendor_id": "V-APEX",
+    "leveled_price": 1344000.0,
+    "currency": "USD",
+    "quoted_lead_time_weeks": 28.0,
+    "price_comparable": true
+   }
+  ],
+  "open_issues": [
+   "Clarify before award: V-BRIGHTLINE does not include Spare parts / spare breakers (excluded)."
+  ]
+ },
+ "meta": {
+  "model": "fake-model",
+  "llm_calls": 5,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "latency_s": 0.0,
+  "cost_usd_est": 0.0,
+  "schema_version": "1.0"
+ }
+}

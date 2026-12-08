@@ -1,0 +1,1146 @@
+{
+ "tool": "delivery_risk",
+ "run_id": "5415f995cc534ad9af6da13247683b9e",
+ "status": "needs_human_review",
+ "confidence": 0.893,
+ "summary": "2 critical, 1 high, 2 medium, 12 low-risk purchase orders (2 already delivered). Largest schedule impact: PO-1004 (Diesel generator 2 MW), about 51 days after float. 1 PO(s) could not be joined to a schedule activity and 1 were joined by name match; both are listed.",
+ "result": {
+  "risks": [
+   {
+    "po_id": "PO-1004",
+    "activity_id": "A-340",
+    "item": "Diesel generator 2 MW",
+    "need_on_site": "2027-08-15",
+    "float_days": 0,
+    "expected_delivery_p50": "2027-10-05",
+    "expected_delivery_p90": "2027-10-26",
+    "delay_days_p50": 51,
+    "delay_days_p90": 72,
+    "schedule_impact_days": 51,
+    "risk_score": 100.0,
+    "risk_level": "critical",
+    "delivered": false,
+    "equipment_type": "generator",
+    "warning_signs": [
+     {
+      "rule_id": "R1",
+      "description": "delivery is promised after the need-on-site date (2027-10-05 vs need 2027-08-15)",
+      "weight": 25,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 5",
+        "quote": "po_id: PO-1004; item_description: Diesel generator 2 MW; equipment_type: generator; vendor_id: V-NORTHSTAR; order_date: 2026-11-02; vendor_ack_date: 2026-11-05; promised_delivery: 2027-06-10; revised_delivery: 2027-10-05; status: in_manufacture; submittal_status: approved; last_update_date: 2027-03-",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       },
+       {
+        "doc_id": "scenario_a_switchgear/schedule.csv",
+        "locator": "row 7",
+        "quote": "activity_id: A-340; activity_name: Set diesel generator; area: Yard; linked_po_id: PO-1004; need_on_site_date: 2027-08-15; install_start: 2027-08-22; finish: 2027-09-10; float_days: 0",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     },
+     {
+      "rule_id": "R6",
+      "description": "a vendor note uses hedging language (\"tentative\")",
+      "weight": 10,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/vendor_notes.md",
+        "locator": "line 7-7",
+        "quote": "2027-03-01 - Vendor email: revised delivery date is tentative and may slip further, pending engine supplier confirmation.",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     },
+     {
+      "rule_id": "R9",
+      "description": "the delivery date was revised later (2027-06-10 moved to 2027-10-05)",
+      "weight": 10,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 5",
+        "quote": "po_id: PO-1004; item_description: Diesel generator 2 MW; equipment_type: generator; vendor_id: V-NORTHSTAR; order_date: 2026-11-02; vendor_ack_date: 2026-11-05; promised_delivery: 2027-06-10; revised_delivery: 2027-10-05; status: in_manufacture; submittal_status: approved; last_update_date: 2027-03-",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     }
+    ],
+    "mitigations": [
+     {
+      "action": "request_expedite",
+      "rationale": "Ask the vendor what it would take to pull delivery in before the need-on-site date.",
+      "type": "suggestion",
+      "addresses": [
+       "R1"
+      ]
+     },
+     {
+      "action": "resequence_install",
+      "rationale": "Check whether installation can be resequenced around the late delivery.",
+      "type": "suggestion",
+      "addresses": [
+       "R1"
+      ]
+     },
+     {
+      "action": "confirm_slot_in_writing",
+      "rationale": "Ask the vendor to confirm the factory slot and ship date in writing.",
+      "type": "suggestion",
+      "addresses": [
+       "R6"
+      ]
+     }
+    ],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "review_reason": null,
+    "vendor_id": "V-NORTHSTAR",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 1,
+    "finding_id": "DR-F001"
+   },
+   {
+    "po_id": "PO-1001",
+    "activity_id": "A-310",
+    "item": "LV switchgear lineup 1 (4000 A)",
+    "need_on_site": "2027-08-02",
+    "float_days": 0,
+    "expected_delivery_p50": "2027-08-20",
+    "expected_delivery_p90": "2028-09-04",
+    "delay_days_p50": 18,
+    "delay_days_p90": 399,
+    "schedule_impact_days": 18,
+    "risk_score": 88.0,
+    "risk_level": "critical",
+    "delivered": false,
+    "equipment_type": "lv_switchgear",
+    "warning_signs": [
+     {
+      "rule_id": "R1",
+      "description": "delivery is promised after the need-on-site date (2027-08-20 vs need 2027-08-02)",
+      "weight": 25,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 2",
+        "quote": "po_id: PO-1001; item_description: LV switchgear lineup 1 (4000 A); equipment_type: lv_switchgear; vendor_id: V-BRIGHTLINE; order_date: 2027-01-25; vendor_ack_date: 2027-01-27; promised_delivery: 2027-08-20; revised_delivery: ; status: in_manufacture; submittal_status: submitted; last_update_date: 20",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       },
+       {
+        "doc_id": "scenario_a_switchgear/schedule.csv",
+        "locator": "row 2",
+        "quote": "activity_id: A-310; activity_name: Set LV switchgear lineup 1; area: Electrical Room 1; linked_po_id: PO-1001; need_on_site_date: 2027-08-02; install_start: 2027-08-09; finish: 2027-08-27; float_days: 0",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     },
+     {
+      "rule_id": "R4",
+      "description": "the submittal is not approved (submitted)",
+      "weight": 15,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 2",
+        "quote": "po_id: PO-1001; item_description: LV switchgear lineup 1 (4000 A); equipment_type: lv_switchgear; vendor_id: V-BRIGHTLINE; order_date: 2027-01-25; vendor_ack_date: 2027-01-27; promised_delivery: 2027-08-20; revised_delivery: ; status: in_manufacture; submittal_status: submitted; last_update_date: 20",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     },
+     {
+      "rule_id": "R5",
+      "description": "the compliance check found blocking deviations (R-003, R-006, R-009, R-018)",
+      "weight": 20,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 2",
+        "quote": "po_id: PO-1001; item_description: LV switchgear lineup 1 (4000 A); equipment_type: lv_switchgear; vendor_id: V-BRIGHTLINE; order_date: 2027-01-25; vendor_ack_date: 2027-01-27; promised_delivery: 2027-08-20; revised_delivery: ; status: in_manufacture; submittal_status: submitted; last_update_date: 20",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     }
+    ],
+    "mitigations": [
+     {
+      "action": "request_expedite",
+      "rationale": "Ask the vendor what it would take to pull delivery in before the need-on-site date.",
+      "type": "suggestion",
+      "addresses": [
+       "R1"
+      ]
+     },
+     {
+      "action": "resequence_install",
+      "rationale": "Check whether installation can be resequenced around the late delivery.",
+      "type": "suggestion",
+      "addresses": [
+       "R1"
+      ]
+     },
+     {
+      "action": "expedite_submittal_review",
+      "rationale": "Prioritise the submittal review so manufacture release is not waiting on approval.",
+      "type": "suggestion",
+      "addresses": [
+       "R4",
+       "R5"
+      ]
+     }
+    ],
+    "confidence": 0.925,
+    "needs_human_review": true,
+    "review_reason": "level is high on the P50 view but critical on the P90 view",
+    "vendor_id": "V-BRIGHTLINE",
+    "expected_basis": "tool 3 lead-time estimate",
+    "rank": 2,
+    "finding_id": "DR-F002"
+   },
+   {
+    "po_id": "PO-1002",
+    "activity_id": "A-311",
+    "item": "LV switchgear lineup 2 (4000 A)",
+    "need_on_site": "2027-08-16",
+    "float_days": 0,
+    "expected_delivery_p50": "2027-08-12",
+    "expected_delivery_p90": "2028-09-04",
+    "delay_days_p50": 0,
+    "delay_days_p90": 385,
+    "schedule_impact_days": 0,
+    "risk_score": 70.0,
+    "risk_level": "high",
+    "delivered": false,
+    "equipment_type": "lv_switchgear",
+    "warning_signs": [
+     {
+      "rule_id": "R4",
+      "description": "the submittal is not approved (submitted)",
+      "weight": 15,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 3",
+        "quote": "po_id: PO-1002; item_description: LV switchgear lineup 2 (4000 A); equipment_type: lv_switchgear; vendor_id: V-BRIGHTLINE; order_date: 2027-01-25; vendor_ack_date: 2027-01-27; promised_delivery: 2027-08-12; revised_delivery: ; status: in_manufacture; submittal_status: submitted; last_update_date: 20",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     },
+     {
+      "rule_id": "R5",
+      "description": "the compliance check found blocking deviations (R-003, R-006, R-009, R-018)",
+      "weight": 20,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 3",
+        "quote": "po_id: PO-1002; item_description: LV switchgear lineup 2 (4000 A); equipment_type: lv_switchgear; vendor_id: V-BRIGHTLINE; order_date: 2027-01-25; vendor_ack_date: 2027-01-27; promised_delivery: 2027-08-12; revised_delivery: ; status: in_manufacture; submittal_status: submitted; last_update_date: 20",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     }
+    ],
+    "mitigations": [
+     {
+      "action": "expedite_submittal_review",
+      "rationale": "Prioritise the submittal review so manufacture release is not waiting on approval.",
+      "type": "suggestion",
+      "addresses": [
+       "R4",
+       "R5"
+      ]
+     },
+     {
+      "action": "early_release_long_lead_parts",
+      "rationale": "Discuss early release of long-lead parts while open items are resolved.",
+      "type": "suggestion",
+      "addresses": [
+       "R5"
+      ]
+     }
+    ],
+    "confidence": 0.925,
+    "needs_human_review": true,
+    "review_reason": "level is medium on the P50 view but high on the P90 view",
+    "vendor_id": "V-BRIGHTLINE",
+    "expected_basis": "tool 3 lead-time estimate",
+    "rank": 3,
+    "finding_id": "DR-F003"
+   },
+   {
+    "po_id": "PO-1005",
+    "activity_id": "A-350",
+    "item": "Chiller 500 ton",
+    "need_on_site": "2027-08-10",
+    "float_days": 0,
+    "expected_delivery_p50": "2027-08-01",
+    "expected_delivery_p90": "2027-08-22",
+    "delay_days_p50": 0,
+    "delay_days_p90": 12,
+    "schedule_impact_days": 0,
+    "risk_score": 35.3,
+    "risk_level": "medium",
+    "delivered": false,
+    "equipment_type": "chiller",
+    "warning_signs": [
+     {
+      "rule_id": "R3",
+      "description": "the vendor has not acknowledged the PO (no acknowledgement)",
+      "weight": 10,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 6",
+        "quote": "po_id: PO-1005; item_description: Chiller 500 ton; equipment_type: chiller; vendor_id: V-FROSTLINE; order_date: 2027-01-15; vendor_ack_date: ; promised_delivery: 2027-08-01; revised_delivery: ; status: ordered; submittal_status: not_submitted; last_update_date: 2027-01-15; ship_mode: truck",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     },
+     {
+      "rule_id": "R4",
+      "description": "the submittal is not approved (not_submitted)",
+      "weight": 15,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 6",
+        "quote": "po_id: PO-1005; item_description: Chiller 500 ton; equipment_type: chiller; vendor_id: V-FROSTLINE; order_date: 2027-01-15; vendor_ack_date: ; promised_delivery: 2027-08-01; revised_delivery: ; status: ordered; submittal_status: not_submitted; last_update_date: 2027-01-15; ship_mode: truck",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     },
+     {
+      "rule_id": "R7",
+      "description": "there has been no recent update (last update 59 days before 2027-03-15)",
+      "weight": 5,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 6",
+        "quote": "po_id: PO-1005; item_description: Chiller 500 ton; equipment_type: chiller; vendor_id: V-FROSTLINE; order_date: 2027-01-15; vendor_ack_date: ; promised_delivery: 2027-08-01; revised_delivery: ; status: ordered; submittal_status: not_submitted; last_update_date: 2027-01-15; ship_mode: truck",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     }
+    ],
+    "mitigations": [
+     {
+      "action": "escalate_to_vendor_executive",
+      "rationale": "Escalate above the account contact; the vendor has missed or moved commitments.",
+      "type": "suggestion",
+      "addresses": [
+       "R3"
+      ]
+     },
+     {
+      "action": "confirm_slot_in_writing",
+      "rationale": "Ask the vendor to confirm the factory slot and ship date in writing.",
+      "type": "suggestion",
+      "addresses": [
+       "R3",
+       "R7"
+      ]
+     },
+     {
+      "action": "expedite_submittal_review",
+      "rationale": "Prioritise the submittal review so manufacture release is not waiting on approval.",
+      "type": "suggestion",
+      "addresses": [
+       "R4"
+      ]
+     }
+    ],
+    "confidence": 0.925,
+    "needs_human_review": true,
+    "review_reason": "last update is 59 days old",
+    "vendor_id": "V-FROSTLINE",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 4,
+    "finding_id": "DR-F004"
+   },
+   {
+    "po_id": "PO-1006",
+    "activity_id": "A-360",
+    "item": "UPS system 1 MW",
+    "need_on_site": "2027-08-02",
+    "float_days": 0,
+    "expected_delivery_p50": "2027-07-25",
+    "expected_delivery_p90": "2027-08-15",
+    "delay_days_p50": 0,
+    "delay_days_p90": 13,
+    "schedule_impact_days": 0,
+    "risk_score": 30.8,
+    "risk_level": "medium",
+    "delivered": false,
+    "equipment_type": "ups",
+    "warning_signs": [
+     {
+      "rule_id": "R3",
+      "description": "the vendor has not acknowledged the PO (acknowledged 39 days after order)",
+      "weight": 10,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 7",
+        "quote": "po_id: PO-1006; item_description: UPS system 1 MW; equipment_type: ups; vendor_id: V-VOLTA; order_date: 2027-01-12; vendor_ack_date: 2027-02-20; promised_delivery: 2027-07-25; revised_delivery: ; status: ordered; submittal_status: approved; last_update_date: 2027-02-10; ship_mode: truck",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     },
+     {
+      "rule_id": "R6",
+      "description": "a vendor note uses hedging language (\"pending\")",
+      "weight": 10,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/vendor_notes.md",
+        "locator": "line 10-10",
+        "quote": "2027-02-10 - Vendor email: UPS shipment date pending final factory slot confirmation.",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     },
+     {
+      "rule_id": "R7",
+      "description": "there has been no recent update (last update 33 days before 2027-03-15)",
+      "weight": 5,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 7",
+        "quote": "po_id: PO-1006; item_description: UPS system 1 MW; equipment_type: ups; vendor_id: V-VOLTA; order_date: 2027-01-12; vendor_ack_date: 2027-02-20; promised_delivery: 2027-07-25; revised_delivery: ; status: ordered; submittal_status: approved; last_update_date: 2027-02-10; ship_mode: truck",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     }
+    ],
+    "mitigations": [
+     {
+      "action": "escalate_to_vendor_executive",
+      "rationale": "Escalate above the account contact; the vendor has missed or moved commitments.",
+      "type": "suggestion",
+      "addresses": [
+       "R3"
+      ]
+     },
+     {
+      "action": "confirm_slot_in_writing",
+      "rationale": "Ask the vendor to confirm the factory slot and ship date in writing.",
+      "type": "suggestion",
+      "addresses": [
+       "R3",
+       "R6",
+       "R7"
+      ]
+     }
+    ],
+    "confidence": 0.925,
+    "needs_human_review": true,
+    "review_reason": "last update is 33 days old",
+    "vendor_id": "V-VOLTA",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 5,
+    "finding_id": "DR-F005"
+   },
+   {
+    "po_id": "PO-1009",
+    "activity_id": "A-320",
+    "item": "Dry-type transformer 2500 kVA",
+    "need_on_site": "2027-07-12",
+    "float_days": 60,
+    "expected_delivery_p50": "2027-07-20",
+    "expected_delivery_p90": "2027-08-10",
+    "delay_days_p50": 8,
+    "delay_days_p90": 29,
+    "schedule_impact_days": 0,
+    "risk_score": 15.2,
+    "risk_level": "low",
+    "delivered": false,
+    "equipment_type": "dry_type_transformer",
+    "warning_signs": [
+     {
+      "rule_id": "R1",
+      "description": "delivery is promised after the need-on-site date (2027-07-20 vs need 2027-07-12)",
+      "weight": 25,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 10",
+        "quote": "po_id: PO-1009; item_description: Dry-type transformer 2500 kVA; equipment_type: dry_type_transformer; vendor_id: V-DELTA; order_date: 2026-12-10; vendor_ack_date: 2026-12-14; promised_delivery: 2027-07-20; revised_delivery: ; status: in_manufacture; submittal_status: approved; last_update_date: 202",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       },
+       {
+        "doc_id": "scenario_a_switchgear/schedule.csv",
+        "locator": "row 5",
+        "quote": "activity_id: A-320; activity_name: Set dry-type transformers; area: Electrical Room 1; linked_po_id: PO-1009; need_on_site_date: 2027-07-12; install_start: 2027-07-19; finish: 2027-08-02; float_days: 60",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     }
+    ],
+    "mitigations": [],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "review_reason": null,
+    "vendor_id": "V-DELTA",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 6
+   },
+   {
+    "po_id": "PO-1014",
+    "activity_id": "A-392",
+    "item": "Automatic transfer switches",
+    "need_on_site": "2027-10-18",
+    "float_days": 50,
+    "expected_delivery_p50": "2027-09-10",
+    "expected_delivery_p90": "2027-10-01",
+    "delay_days_p50": 0,
+    "delay_days_p90": 0,
+    "schedule_impact_days": 0,
+    "risk_score": 4.4,
+    "risk_level": "low",
+    "delivered": false,
+    "equipment_type": "ats",
+    "warning_signs": [
+     {
+      "rule_id": "R3",
+      "description": "the vendor has not acknowledged the PO (acknowledged 9 days after order)",
+      "weight": 10,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 15",
+        "quote": "po_id: PO-1014; item_description: Automatic transfer switches; equipment_type: ats; vendor_id: V-SWITCHRITE; order_date: 2027-02-01; vendor_ack_date: 2027-02-10; promised_delivery: 2027-09-10; revised_delivery: ; status: in_manufacture; submittal_status: approved; last_update_date: 2027-03-10; ship_",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     }
+    ],
+    "mitigations": [],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "review_reason": null,
+    "vendor_id": "V-SWITCHRITE",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 7
+   },
+   {
+    "po_id": "PO-1013",
+    "activity_id": "A-391",
+    "item": "Cooling tower fans",
+    "need_on_site": "2027-10-04",
+    "float_days": 55,
+    "expected_delivery_p50": "2027-08-30",
+    "expected_delivery_p90": "2027-09-20",
+    "delay_days_p50": 0,
+    "delay_days_p90": 0,
+    "schedule_impact_days": 0,
+    "risk_score": 2.2,
+    "risk_level": "low",
+    "delivered": false,
+    "equipment_type": "cooling_fan",
+    "warning_signs": [
+     {
+      "rule_id": "R7",
+      "description": "there has been no recent update (last update 23 days before 2027-03-15)",
+      "weight": 5,
+      "sources": [
+       {
+        "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+        "locator": "row 14",
+        "quote": "po_id: PO-1013; item_description: Cooling tower fans; equipment_type: cooling_fan; vendor_id: V-AIRMOVE; order_date: 2027-01-05; vendor_ack_date: 2027-01-08; promised_delivery: 2027-08-30; revised_delivery: ; status: in_manufacture; submittal_status: approved; last_update_date: 2027-02-20; ship_mode",
+        "verified": false,
+        "url": null,
+        "retrieved_on": null
+       }
+      ]
+     }
+    ],
+    "mitigations": [],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "review_reason": null,
+    "vendor_id": "V-AIRMOVE",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 8
+   },
+   {
+    "po_id": "PO-1010",
+    "activity_id": "A-330",
+    "item": "Generator paralleling gear",
+    "need_on_site": "2027-09-14",
+    "float_days": 12,
+    "expected_delivery_p50": "2027-07-30",
+    "expected_delivery_p90": "2027-08-20",
+    "delay_days_p50": 0,
+    "delay_days_p90": 0,
+    "schedule_impact_days": 0,
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "delivered": false,
+    "equipment_type": "paralleling_gear",
+    "warning_signs": [],
+    "mitigations": [],
+    "confidence": 0.875,
+    "needs_human_review": false,
+    "review_reason": null,
+    "vendor_id": "V-NORTHSTAR",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 9
+   },
+   {
+    "po_id": "PO-1003",
+    "activity_id": "A-312",
+    "item": "Main busway 4000 A",
+    "need_on_site": "2027-08-23",
+    "float_days": 14,
+    "expected_delivery_p50": "2027-07-05",
+    "expected_delivery_p90": "2027-07-26",
+    "delay_days_p50": 0,
+    "delay_days_p90": 0,
+    "schedule_impact_days": 0,
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "delivered": false,
+    "equipment_type": "busway",
+    "warning_signs": [],
+    "mitigations": [],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "review_reason": null,
+    "vendor_id": "V-GRIDWAY",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 10
+   },
+   {
+    "po_id": "PO-1007",
+    "activity_id": "A-370",
+    "item": "Power feeder cable 500 kcmil",
+    "need_on_site": "2027-06-15",
+    "float_days": 20,
+    "expected_delivery_p50": "2027-05-20",
+    "expected_delivery_p90": "2027-06-10",
+    "delay_days_p50": 0,
+    "delay_days_p90": 0,
+    "schedule_impact_days": 0,
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "delivered": false,
+    "equipment_type": "cable",
+    "warning_signs": [],
+    "mitigations": [],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "review_reason": null,
+    "vendor_id": "V-WIRECO",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 11
+   },
+   {
+    "po_id": "PO-1016",
+    "activity_id": "A-394",
+    "item": "Lighting panels",
+    "need_on_site": "2027-07-26",
+    "float_days": 21,
+    "expected_delivery_p50": "2027-06-28",
+    "expected_delivery_p90": "2027-07-19",
+    "delay_days_p50": 0,
+    "delay_days_p90": 0,
+    "schedule_impact_days": 0,
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "delivered": false,
+    "equipment_type": "panelboard",
+    "warning_signs": [],
+    "mitigations": [],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "review_reason": null,
+    "vendor_id": "V-LUMEN",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 12
+   },
+   {
+    "po_id": "PO-1008",
+    "activity_id": "A-371",
+    "item": "PDU and RPP assemblies",
+    "need_on_site": "2027-09-06",
+    "float_days": 30,
+    "expected_delivery_p50": "2027-07-15",
+    "expected_delivery_p90": "2027-08-05",
+    "delay_days_p50": 0,
+    "delay_days_p90": 0,
+    "schedule_impact_days": 0,
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "delivered": false,
+    "equipment_type": "pdu",
+    "warning_signs": [],
+    "mitigations": [],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "review_reason": null,
+    "vendor_id": "V-PWRBOX",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 13
+   },
+   {
+    "po_id": "PO-1012",
+    "activity_id": "A-390",
+    "item": "Cooling distribution units",
+    "need_on_site": "2027-05-24",
+    "float_days": 30,
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "delivered": true,
+    "equipment_type": "cdu",
+    "warning_signs": [],
+    "mitigations": [],
+    "delay_days_p50": 0,
+    "delay_days_p90": 0,
+    "schedule_impact_days": 0,
+    "expected_delivery_p50": null,
+    "expected_delivery_p90": null,
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "note": "delivered",
+    "rank": 14
+   },
+   {
+    "po_id": "PO-1017",
+    "activity_id": "A-395",
+    "item": "Cable tray and fittings",
+    "need_on_site": "2027-05-31",
+    "float_days": 35,
+    "expected_delivery_p50": "2027-05-10",
+    "expected_delivery_p90": "2027-05-31",
+    "delay_days_p50": 0,
+    "delay_days_p90": 0,
+    "schedule_impact_days": 0,
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "delivered": false,
+    "equipment_type": "cable_tray",
+    "warning_signs": [],
+    "mitigations": [],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "review_reason": null,
+    "vendor_id": "V-TRAYCO",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 15
+   },
+   {
+    "po_id": "PO-1015",
+    "activity_id": "A-393",
+    "item": "Grounding materials",
+    "need_on_site": "2027-06-01",
+    "float_days": 40,
+    "expected_delivery_p50": "2027-05-01",
+    "expected_delivery_p90": "2027-05-22",
+    "delay_days_p50": 0,
+    "delay_days_p90": 0,
+    "schedule_impact_days": 0,
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "delivered": false,
+    "equipment_type": "grounding",
+    "warning_signs": [],
+    "mitigations": [],
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "review_reason": null,
+    "vendor_id": "V-EARTHPRO",
+    "expected_basis": "promised date; P90 adds 21 day slip allowance",
+    "rank": 16
+   },
+   {
+    "po_id": "PO-1011",
+    "activity_id": "A-380",
+    "item": "Fire pump controller",
+    "need_on_site": "2027-05-10",
+    "float_days": 45,
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "delivered": true,
+    "equipment_type": "fire_pump_controller",
+    "warning_signs": [],
+    "mitigations": [],
+    "delay_days_p50": 0,
+    "delay_days_p90": 0,
+    "schedule_impact_days": 0,
+    "expected_delivery_p50": null,
+    "expected_delivery_p90": null,
+    "confidence": 1.0,
+    "needs_human_review": false,
+    "note": "delivered",
+    "rank": 17
+   }
+  ],
+  "summary": {
+   "counts": {
+    "critical": 2,
+    "high": 1,
+    "medium": 2,
+    "low": 12
+   },
+   "delivered": 2,
+   "headline": [
+    "2 critical, 1 high, 2 medium, 12 low-risk purchase orders (2 already delivered).",
+    "Largest schedule impact: PO-1004 (Diesel generator 2 MW), about 51 days after float.",
+    "1 PO(s) could not be joined to a schedule activity and 1 were joined by name match; both are listed."
+   ],
+   "largest_impact_days": 51
+  },
+  "unlinked_pos": [
+   {
+    "po_id": "PO-1019",
+    "item": "Temporary construction power skid",
+    "source": {
+     "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+     "locator": "row 19",
+     "quote": "po_id: PO-1019; item_description: Temporary construction power skid; equipment_type: temp_power; vendor_id: V-SITEPWR; order_date: 2027-02-15; vendor_ack_date: 2027-02-17; promised_delivery: 2027-04-30; revised_delivery: ; status: ordered; submittal_status: approved; last_update_date: 2027-03-01; sh",
+     "verified": false,
+     "url": null,
+     "retrieved_on": null
+    }
+   }
+  ],
+  "unlinked_activities": [
+   {
+    "activity_id": "A-399",
+    "name": "Final commissioning",
+    "source": {
+     "doc_id": "scenario_a_switchgear/schedule.csv",
+     "locator": "row 19",
+     "quote": "activity_id: A-399; activity_name: Final commissioning; area: Site; linked_po_id: ; need_on_site_date: 2027-11-15; install_start: 2027-11-15; finish: 2027-12-10; float_days: 0",
+     "verified": false,
+     "url": null,
+     "retrieved_on": null
+    }
+   }
+  ],
+  "data_quality": [
+   {
+    "kind": "inferred_link",
+    "where": "row 11",
+    "detail": "PO-1010 joined to A-330 by fuzzy match (score 100)"
+   }
+  ],
+  "review_queue": [
+   {
+    "finding_id": "DR-F002",
+    "reason": "level is high on the P50 view but critical on the P90 view",
+    "what_to_check": "PO-1001 (LV switchgear lineup 1 (4000 A)) is critical risk: expected 2027-08-20 (P50) / 2028-09-04 (P90) against need 2027-08-02 with 0 days of float; delivery is promised after the need-on-site date; the submittal is not approved; the compliance check found blocking deviations."
+   },
+   {
+    "finding_id": "DR-F003",
+    "reason": "level is medium on the P50 view but high on the P90 view",
+    "what_to_check": "PO-1002 (LV switchgear lineup 2 (4000 A)) is high risk: expected 2027-08-12 (P50) / 2028-09-04 (P90) against need 2027-08-16 with 0 days of float; the submittal is not approved; the compliance check found blocking deviations."
+   },
+   {
+    "finding_id": "DR-F004",
+    "reason": "last update is 59 days old",
+    "what_to_check": "PO-1005 (Chiller 500 ton) is medium risk: expected 2027-08-01 (P50) / 2027-08-22 (P90) against need 2027-08-10 with 0 days of float; the vendor has not acknowledged the PO; the submittal is not approved; there has been no recent update."
+   },
+   {
+    "finding_id": "DR-F005",
+    "reason": "last update is 33 days old",
+    "what_to_check": "PO-1006 (UPS system 1 MW) is medium risk: expected 2027-07-25 (P50) / 2027-08-15 (P90) against need 2027-08-02 with 0 days of float; the vendor has not acknowledged the PO; a vendor note uses hedging language; there has been no recent update."
+   },
+   {
+    "finding_id": "DR-F006",
+    "reason": "confidence 0.5 below 0.6",
+    "what_to_check": "PO-1010 has no linked activity; matched to A-330 (Install generator paralleling gear) by name similarity (100)."
+   },
+   {
+    "finding_id": null,
+    "reason": "PO-1019 is not on the schedule and a vendor note uses hedging language",
+    "what_to_check": "Find which activity needs Temporary construction power skid and add the link."
+   }
+  ],
+  "scoring": {
+   "slip_allowance_days": 21,
+   "transit_allowance_days": 7,
+   "weights": {
+    "R1": 25,
+    "R2": 15,
+    "R3": 10,
+    "R4": 15,
+    "R5": 20,
+    "R6": 10,
+    "R7": 5,
+    "R8": 5,
+    "R9": 10
+   }
+  }
+ },
+ "findings": [
+  {
+   "id": "DR-F001",
+   "kind": "delivery_risk",
+   "statement": "PO-1004 (Diesel generator 2 MW) is critical risk: expected 2027-10-05 (P50) / 2027-10-26 (P90) against need 2027-08-15 with 0 days of float; delivery is promised after the need-on-site date; a vendor note uses hedging language; the delivery date was revised later.",
+   "severity": "critical",
+   "confidence": 1.0,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+     "locator": "row 5",
+     "quote": "po_id: PO-1004; item_description: Diesel generator 2 MW; equipment_type: generator; vendor_id: V-NORTHSTAR; order_date: 2026-11-02; vendor_ack_date: 2026-11-05; promised_delivery: 2027-06-10; revised_delivery: 2027-10-05; status: in_manufacture; submittal_status: approved; last_update_date: 2027-03-",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/schedule.csv",
+     "locator": "row 7",
+     "quote": "activity_id: A-340; activity_name: Set diesel generator; area: Yard; linked_po_id: PO-1004; need_on_site_date: 2027-08-15; install_start: 2027-08-22; finish: 2027-09-10; float_days: 0",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/vendor_notes.md",
+     "locator": "line 7-7",
+     "quote": "2027-03-01 - Vendor email: revised delivery date is tentative and may slip further, pending engine supplier confirmation.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": false,
+   "review_reason": null
+  },
+  {
+   "id": "DR-F002",
+   "kind": "delivery_risk",
+   "statement": "PO-1001 (LV switchgear lineup 1 (4000 A)) is critical risk: expected 2027-08-20 (P50) / 2028-09-04 (P90) against need 2027-08-02 with 0 days of float; delivery is promised after the need-on-site date; the submittal is not approved; the compliance check found blocking deviations.",
+   "severity": "critical",
+   "confidence": 0.925,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+     "locator": "row 2",
+     "quote": "po_id: PO-1001; item_description: LV switchgear lineup 1 (4000 A); equipment_type: lv_switchgear; vendor_id: V-BRIGHTLINE; order_date: 2027-01-25; vendor_ack_date: 2027-01-27; promised_delivery: 2027-08-20; revised_delivery: ; status: in_manufacture; submittal_status: submitted; last_update_date: 20",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/schedule.csv",
+     "locator": "row 2",
+     "quote": "activity_id: A-310; activity_name: Set LV switchgear lineup 1; area: Electrical Room 1; linked_po_id: PO-1001; need_on_site_date: 2027-08-02; install_start: 2027-08-09; finish: 2027-08-27; float_days: 0",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": true,
+   "review_reason": "level is high on the P50 view but critical on the P90 view"
+  },
+  {
+   "id": "DR-F003",
+   "kind": "approval_risk",
+   "statement": "PO-1002 (LV switchgear lineup 2 (4000 A)) is high risk: expected 2027-08-12 (P50) / 2028-09-04 (P90) against need 2027-08-16 with 0 days of float; the submittal is not approved; the compliance check found blocking deviations.",
+   "severity": "high",
+   "confidence": 0.925,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+     "locator": "row 3",
+     "quote": "po_id: PO-1002; item_description: LV switchgear lineup 2 (4000 A); equipment_type: lv_switchgear; vendor_id: V-BRIGHTLINE; order_date: 2027-01-25; vendor_ack_date: 2027-01-27; promised_delivery: 2027-08-12; revised_delivery: ; status: in_manufacture; submittal_status: submitted; last_update_date: 20",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/schedule.csv",
+     "locator": "row 3",
+     "quote": "activity_id: A-311; activity_name: Set LV switchgear lineup 2; area: Electrical Room 2; linked_po_id: PO-1002; need_on_site_date: 2027-08-16; install_start: 2027-08-23; finish: 2027-09-10; float_days: 0",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": true,
+   "review_reason": "level is medium on the P50 view but high on the P90 view"
+  },
+  {
+   "id": "DR-F004",
+   "kind": "approval_risk",
+   "statement": "PO-1005 (Chiller 500 ton) is medium risk: expected 2027-08-01 (P50) / 2027-08-22 (P90) against need 2027-08-10 with 0 days of float; the vendor has not acknowledged the PO; the submittal is not approved; there has been no recent update.",
+   "severity": "medium",
+   "confidence": 0.925,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+     "locator": "row 6",
+     "quote": "po_id: PO-1005; item_description: Chiller 500 ton; equipment_type: chiller; vendor_id: V-FROSTLINE; order_date: 2027-01-15; vendor_ack_date: ; promised_delivery: 2027-08-01; revised_delivery: ; status: ordered; submittal_status: not_submitted; last_update_date: 2027-01-15; ship_mode: truck",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/schedule.csv",
+     "locator": "row 8",
+     "quote": "activity_id: A-350; activity_name: Set chiller plant; area: Roof; linked_po_id: PO-1005; need_on_site_date: 2027-08-10; install_start: 2027-08-17; finish: 2027-09-03; float_days: 0",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": true,
+   "review_reason": "last update is 59 days old"
+  },
+  {
+   "id": "DR-F005",
+   "kind": "stale_update",
+   "statement": "PO-1006 (UPS system 1 MW) is medium risk: expected 2027-07-25 (P50) / 2027-08-15 (P90) against need 2027-08-02 with 0 days of float; the vendor has not acknowledged the PO; a vendor note uses hedging language; there has been no recent update.",
+   "severity": "medium",
+   "confidence": 0.925,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+     "locator": "row 7",
+     "quote": "po_id: PO-1006; item_description: UPS system 1 MW; equipment_type: ups; vendor_id: V-VOLTA; order_date: 2027-01-12; vendor_ack_date: 2027-02-20; promised_delivery: 2027-07-25; revised_delivery: ; status: ordered; submittal_status: approved; last_update_date: 2027-02-10; ship_mode: truck",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/schedule.csv",
+     "locator": "row 9",
+     "quote": "activity_id: A-360; activity_name: Install UPS system; area: Electrical Room 2; linked_po_id: PO-1006; need_on_site_date: 2027-08-02; install_start: 2027-08-09; finish: 2027-08-27; float_days: 0",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/vendor_notes.md",
+     "locator": "line 10-10",
+     "quote": "2027-02-10 - Vendor email: UPS shipment date pending final factory slot confirmation.",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": true,
+   "review_reason": "last update is 33 days old"
+  },
+  {
+   "id": "DR-F006",
+   "kind": "inferred_link",
+   "statement": "PO-1010 has no linked activity; matched to A-330 (Install generator paralleling gear) by name similarity (100).",
+   "severity": "low",
+   "confidence": 0.5,
+   "sources": [
+    {
+     "doc_id": "scenario_a_switchgear/purchase_orders.csv",
+     "locator": "row 11",
+     "quote": "po_id: PO-1010; item_description: Generator paralleling gear; equipment_type: paralleling_gear; vendor_id: V-NORTHSTAR; order_date: 2027-01-10; vendor_ack_date: 2027-01-12; promised_delivery: 2027-07-30; revised_delivery: ; status: in_manufacture; submittal_status: approved; last_update_date: 2027-0",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    },
+    {
+     "doc_id": "scenario_a_switchgear/schedule.csv",
+     "locator": "row 6",
+     "quote": "activity_id: A-330; activity_name: Install generator paralleling gear; area: Yard; linked_po_id: ; need_on_site_date: 2027-09-14; install_start: 2027-09-20; finish: 2027-10-08; float_days: 12",
+     "verified": true,
+     "url": null,
+     "retrieved_on": null
+    }
+   ],
+   "needs_human_review": true,
+   "review_reason": "confidence 0.5 below 0.6"
+  }
+ ],
+ "warnings": [
+  "tool 3 evidence is weak; expected dates that depend on it have lowered confidence"
+ ],
+ "handoff": {
+  "top_risks": [
+   {
+    "po_id": "PO-1004",
+    "risk_level": "critical",
+    "delay_days_p50": 51,
+    "delay_days_p90": 72
+   },
+   {
+    "po_id": "PO-1001",
+    "risk_level": "critical",
+    "delay_days_p50": 18,
+    "delay_days_p90": 399
+   },
+   {
+    "po_id": "PO-1002",
+    "risk_level": "high",
+    "delay_days_p50": 0,
+    "delay_days_p90": 385
+   },
+   {
+    "po_id": "PO-1005",
+    "risk_level": "medium",
+    "delay_days_p50": 0,
+    "delay_days_p90": 12
+   },
+   {
+    "po_id": "PO-1006",
+    "risk_level": "medium",
+    "delay_days_p50": 0,
+    "delay_days_p90": 13
+   }
+  ],
+  "critical_count": 2,
+  "needs_escalation": true
+ },
+ "meta": {
+  "model": "fake-model",
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "latency_s": 0.0,
+  "cost_usd_est": 0.0,
+  "schema_version": "1.0"
+ }
+}

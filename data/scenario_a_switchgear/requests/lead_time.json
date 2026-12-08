@@ -1,0 +1,3 @@
+{"equipment": {"type": "lv_switchgear",
+  "attributes": {"voltage_class": "480V", "rating": "4000 A", "configuration": "custom", "quantity": 2, "seismic_required": true, "region": "US"}},
+ "order_date": "2027-01-25", "vendor_quoted_weeks": 36}

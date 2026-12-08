@@ -1,0 +1,5 @@
+{"package_id": "PKG-SWGR-001", "rfq_doc": "scenario_a_switchgear/rfq_scope.md",
+ "bids": [{"vendor_id": "V-APEX", "doc_ids": ["scenario_a_switchgear/bids/bid_apex.md"]},
+          {"vendor_id": "V-BRIGHTLINE", "doc_ids": ["scenario_a_switchgear/bids/bid_brightline.md"]},
+          {"vendor_id": "V-COBALT", "doc_ids": ["scenario_a_switchgear/bids/bid_cobalt.md"]}],
+ "options": {"weights": {"price": 0.5, "scope": 0.3, "schedule": 0.2}, "tie_gap_pct": 3}}
