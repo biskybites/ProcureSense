@@ -1,0 +1,19 @@
+po_id,item_description,equipment_type,vendor_id,order_date,vendor_ack_date,promised_delivery,revised_delivery,status,submittal_status,last_update_date,ship_mode
+PO-1001,LV switchgear lineup 1 (4000 A),lv_switchgear,V-BRIGHTLINE,2027-01-25,2027-01-27,2027-08-20,,in_manufacture,submitted,2027-03-10,truck
+PO-1002,LV switchgear lineup 2 (4000 A),lv_switchgear,V-BRIGHTLINE,2027-01-25,2027-01-27,2027-08-12,,in_manufacture,submitted,2027-03-10,truck
+PO-1003,Main busway 4000 A,busway,V-GRIDWAY,2027-01-18,2027-01-20,2027-07-05,,in_manufacture,approved,2027-03-08,truck
+PO-1004,Diesel generator 2 MW,generator,V-NORTHSTAR,2026-11-02,2026-11-05,2027-06-10,2027-10-05,in_manufacture,approved,2027-03-01,truck
+PO-1005,Chiller 500 ton,chiller,V-FROSTLINE,2027-01-15,,2027-08-01,,ordered,not_submitted,2027-01-15,truck
+PO-1006,UPS system 1 MW,ups,V-VOLTA,2027-01-12,2027-02-20,2027-07-25,,ordered,approved,2027-02-10,truck
+PO-1007,Power feeder cable 500 kcmil,cable,V-WIRECO,2026-12-01,2026-12-03,2027-05-20,,in_manufacture,approved,2027-03-09,truck
+PO-1008,PDU and RPP assemblies,pdu,V-PWRBOX,2027-01-20,2027-01-22,2027-07-15,,in_manufacture,approved,2027-03-11,truck
+PO-1009,Dry-type transformer 2500 kVA,dry_type_transformer,V-DELTA,2026-12-10,2026-12-14,2027-07-20,,in_manufacture,approved,2027-03-12,truck
+PO-1010,Generator paralleling gear,paralleling_gear,V-NORTHSTAR,2027-01-10,2027-01-12,2027-07-30,,in_manufacture,approved,2027-03-12,truck
+PO-1011,Fire pump controller,fire_pump_controller,V-PYROGUARD,2026-12-05,2026-12-07,2027-02-20,,delivered,approved,2027-02-25,truck
+PO-1012,Cooling distribution units,cdu,V-CHILLCORE,2026-12-15,2026-12-17,2027-03-01,,delivered,approved,2027-03-02,truck
+PO-1013,Cooling tower fans,cooling_fan,V-AIRMOVE,2027-01-05,2027-01-08,2027-08-30,,in_manufacture,approved,2027-02-20,truck
+PO-1014,Automatic transfer switches,ats,V-SWITCHRITE,2027-02-01,2027-02-10,2027-09-10,,in_manufacture,approved,2027-03-10,truck
+PO-1015,Grounding materials,grounding,V-EARTHPRO,2027-01-08,2027-01-10,2027-05-01,,in_manufacture,approved,2027-03-09,truck
+PO-1016,Lighting panels,panelboard,V-LUMEN,2027-01-14,2027-01-16,2027-06-28,,in_manufacture,approved,2027-03-12,truck
+PO-1017,Cable tray and fittings,cable_tray,V-TRAYCO,2026-12-20,2026-12-22,2027-05-10,,in_manufacture,approved,2027-03-08,truck
+PO-1019,Temporary construction power skid,temp_power,V-SITEPWR,2027-02-15,2027-02-17,2027-04-30,,ordered,approved,2027-03-01,truck

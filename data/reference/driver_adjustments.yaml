@@ -1,0 +1,5 @@
+# Version 1 deliberately has NO numeric driver multipliers.
+# We have no sourced evidence for them and the guide forbids unlabelled guesses.
+# Instead, configuration / voltage / rating / region act through row SIMILARITY weighting in tools/lead_time/reference.py.
+# To add a driver, give it an origin: {ref_id: ...} from lead_time_reference.csv, or origin: {assumption: true, reason: ...}.
+drivers: []

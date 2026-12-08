@@ -1,0 +1,22 @@
+# Warning-sign rules for Tool 4 (starting values, our choice; tuned on scenario A design, documented in README)
+rules:
+  - {id: R1, weight: 25, description: "Promised or revised delivery is later than the need-on-site date", method: code}
+  - {id: R2, weight: 15, description: "Promised delivery is earlier than the P10 lead-time estimate (promise looks unrealistic)", method: code (needs tool 3)}
+  - {id: R3, weight: 10, description: "PO not acknowledged by the vendor more than 5 days after the order date", method: code}
+  - {id: R4, weight: 15, description: "Submittal not approved while the item is not yet shipped", method: code}
+  - {id: R5, weight: 20, description: "Open blocking deviations from the compliance check for this vendor", method: code (needs tool 2)}
+  - {id: R6, weight: 10, description: "Vendor note uses hedging language (keyword match, quote verified)", method: keyword_quote_verified}
+  - {id: R7, weight: 5,  description: "No update in more than 14 days", method: code}
+  - {id: R8, weight: 5,  description: "Long-haul or customs shipment flagged in ship_mode", method: code}
+  - {id: R9, weight: 10, description: "Delivery date was revised later", method: code}
+ack_grace_days: 5
+stale_days: 14
+very_stale_days: 30
+slip_allowance_days: 21      # P90 allowance when no upstream lead-time estimate exists (stated in every output)
+transit_allowance_days: 7    # P90 allowance for items already shipped
+fuzzy_threshold: 85
+hedging_phrases: ["subject to", "tbc", "tbd", "pending", "may slip", "tentative", "not confirmed", "unconfirmed"]
+long_haul_ship_modes: ["sea", "ocean", "air_freight", "customs", "import"]
+mitigation_menu: [confirm_slot_in_writing, request_expedite, escalate_to_vendor_executive,
+                  expedite_submittal_review, early_release_long_lead_parts, split_shipment,
+                  resequence_install, source_alternate, temporary_solution]
