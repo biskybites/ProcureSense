@@ -85,6 +85,7 @@ def _run(req: Request, ctx: RunContext) -> Envelope:
     allowed = set(labels)
     tax_all = tax + [{"id": i, "label": labels[i], "synonyms": []} for i in required if i not in {t["id"] for t in tax}]
     req_txt = "\n".join(f"{i}: {labels[i]}" for i in required)
+    req_txt += "\n\nFull RFQ text (use it to spot ratings or quantities a bid does not meet):\n" + "\n".join(b.text for b in store.get(req.rfq_doc).blocks)[:4000]
     universe = required + [t["id"] for t in tax if t["id"] not in required]
 
     entries: list[Entry] = []

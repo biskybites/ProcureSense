@@ -23,11 +23,13 @@ Extract from this bid text only what is written:
 - base_price: the vendor's total base price (amount as a number, currency code). null if no total is stated in this chunk.
 - priced_items: every line that has its own price (freight, commissioning, spares, training, seismic, alternates...).
   Set scope_item_id when the line maps to an allowed item, else null. Alternates/options are priced_items too.
-- statements: for each allowed scope item this chunk speaks about: status = included | excluded | partial | by_others | not_mentioned,
-  with the quote. "FOB factory ... freight by others" = excluded (or by_others). "Available on request" / "optional" = excluded.
-  Only use included when the text explicitly says it is included or lists it in the offered scope. Silence = do not emit a statement.
+- statements: emit ONE statement for EVERY RFQ required item that this chunk mentions anywhere (scope list, price-schedule row, notes or terms),
+  status = included | excluded | partial | by_others, with the quote.
+  A price-schedule row that names the item (with a price, or the word "included") means included. A terms line such as "Warranty: 24 months" means the warranty item is included.
+  "FOB factory ... freight by others" = by_others. "Available on request" / "optional" / "can be added as an option" / "is excluded" = excluded.
+  If the chunk never mentions an item, do not emit a statement for it (silence is not inclusion).
 - qualifications: escalation clauses, short price validity, allowances, TBD items, "subject to" conditions.
-- non_conformities: where the bid states a rating/quantity that differs from the RFQ requirement below (copy both values as written).
+- non_conformities: where the bid states a rating/quantity that is lower or smaller than the full RFQ text below requires, e.g. a lower ampere rating or fewer units (copy both values as written).
 - terms: keys lead_time, price_validity, payment_terms, warranty, freight_terms, taxes. Each {{value_text, quote, locator}} or null.
 RFQ required items (for context):
 {required}

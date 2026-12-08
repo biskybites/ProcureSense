@@ -19,10 +19,10 @@ def extract_rfq(ctx: RunContext, rfq_doc: str, tax: list[dict]) -> RfqExtraction
     merged = RfqExtraction()
     seen = set()
     for chunk in ctx.store.render_for_llm(doc):
-        r = ctx.llm.complete_json(system=prompts.SYSTEM, user=prompts.RFQ_TASK.format(taxonomy=taxonomy_text(tax), text=chunk),
+        r = ctx.llm.complete_json(max_tokens=8000, system=prompts.SYSTEM, user=prompts.RFQ_TASK.format(taxonomy=taxonomy_text(tax), text=chunk),
                                   schema=RfqExtraction, tool="bid_leveling", purpose="extract_rfq")
         for it in r.required_items:
-            it.doc_id = rfq_doc
+            it.doc_id = rfq_doc; it.locator = it.locator.strip().strip('[]')
             if it.scope_item_id not in seen:
                 seen.add(it.scope_item_id); merged.required_items.append(it)
         if r.validity and not merged.validity:
@@ -44,12 +44,12 @@ def extract_bid(ctx: RunContext, vendor_id: str, doc_ids: list[str], tax: list[d
         doc = ctx.store.get(doc_id)
         warnings.extend(doc.warnings)
         for chunk in ctx.store.render_for_llm(doc):
-            e = ctx.llm.complete_json(
+            e = ctx.llm.complete_json(max_tokens=8000, 
                 system=prompts.SYSTEM, schema=BidExtraction, tool="bid_leveling", purpose=f"extract_bid:{vendor_id}",
                 user=prompts.BID_TASK.format(vendor_id=vendor_id, doc_id=doc_id, required=required_txt,
                                              taxonomy=taxonomy_text(tax), text=chunk))
             for it in all_cited(e):
-                it.doc_id = doc_id
+                it.doc_id = doc_id; it.locator = it.locator.strip().strip('[]')
             if e.base_price:
                 if merged.base_price and merged.base_price.amount != e.base_price.amount:
                     warnings.append(f"{vendor_id}: two different base prices found ({merged.base_price.amount} vs {e.base_price.amount}); first kept")
@@ -84,10 +84,10 @@ def keyword_guard(ctx: RunContext, vendor_id: str, doc_ids: list[str], ext: BidE
         if not todo:
             continue
         text = "\n".join(f"[{loc}] {line}" for loc, line in todo[:30])
-        r = ctx.llm.complete_json(system=prompts.SYSTEM, schema=GuardResult, tool="bid_leveling",
+        r = ctx.llm.complete_json(max_tokens=8000, system=prompts.SYSTEM, schema=GuardResult, tool="bid_leveling",
                                   purpose=f"guard:{vendor_id}", user=prompts.GUARD_TASK.format(taxonomy=taxonomy_text(tax), text=text))
         for it in r.items:
-            it.doc_id = doc_id
+            it.doc_id = doc_id; it.locator = it.locator.strip().strip('[]')
             if it.classification != "harmless":
                 flagged.append(it)
     return flagged
