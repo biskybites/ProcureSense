@@ -103,3 +103,13 @@ def test_units_basics():
     assert units.compare(">=", q("6 months"), q("26 weeks")) is True
     assert units.compare(">=", q("3 days"), q("4 A")) is None
     assert q("UL 1558") is None and q("NEMA 1") is None
+
+
+def test_bid_prompt_contains_rfq_ratings():
+    seen, base = [], make_fake()
+    def spy(purpose, user):
+        if purpose.startswith("extract_bid"):
+            seen.append(user)
+        return base(purpose, user)
+    bl.run(request(), ctx(spy))
+    assert seen and all("4000 A main bus" in u for u in seen)

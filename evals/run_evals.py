@@ -8,6 +8,13 @@ from procuresense.tools import bid_leveling, compliance, lead_time, delivery_ris
 from . import eval_bid_leveling, eval_compliance, eval_delivery_risk, eval_lead_time
 
 
+def _scored(name, env, fn):
+    if env["status"] == "error":
+        print(f"[{name}] ERROR: {env['warnings']}")
+        return dict(metrics={"error": env["warnings"]}, status="error", meta=env.get("meta"))
+    return dict(metrics=fn(env), status=env["status"], meta=env.get("meta"))
+
+
 def main(scenario: str, tools=(1, 2, 3, 4)):
     ctx = make_context()
     D = ctx.settings.data_dir
@@ -16,15 +23,15 @@ def main(scenario: str, tools=(1, 2, 3, 4)):
     out = {}
     if 1 in tools:
         env = bid_leveling.run(bid_leveling.Request(**req("bid_leveling.json")), make_context()).model_dump()
-        out["bid_leveling"] = dict(metrics=eval_bid_leveling.score(env, sd / "ground_truth.json"), status=env["status"], meta=env["meta"])
+        out["bid_leveling"] = _scored("bid_leveling", env, lambda e: eval_bid_leveling.score(e, sd / "ground_truth.json"))
     if 2 in tools:
         env = compliance.run(compliance.Request(**req("compliance.json")), make_context()).model_dump()
-        out["compliance"] = dict(metrics=eval_compliance.score(env, sd / "ground_truth.json"), status=env["status"], meta=env["meta"])
+        out["compliance"] = _scored("compliance", env, lambda e: eval_compliance.score(e, sd / "ground_truth.json"))
     if 3 in tools:
         out["lead_time"] = dict(metrics=eval_lead_time.score(D))
     if 4 in tools:
         env = delivery_risk.run(delivery_risk.Request(**req("delivery_risk.json")), make_context()).model_dump()
-        out["delivery_risk"] = dict(metrics=eval_delivery_risk.score(env, sd / "ground_truth_delivery_risk.json"), status=env["status"])
+        out["delivery_risk"] = _scored("delivery_risk", env, lambda e: eval_delivery_risk.score(e, sd / "ground_truth_delivery_risk.json"))
     res = Path("evals/results"); res.mkdir(parents=True, exist_ok=True)
     f = res / f"{scenario}_{time.strftime('%Y%m%d-%H%M%S')}.json"
     f.write_text(json.dumps(out, indent=1, default=str))
